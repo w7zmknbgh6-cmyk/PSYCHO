@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>双曲贴现 · 行为经济学互动课件（40分钟）</title>
+<style>
+:root{
+  --plum:#4a2c6d;
+  --plum-deep:#2c1844;
+  --plum-soft:#6b4a94;
+  --coral:#e86a3c;
+  --coral-soft:#f6b78f;
+  --bg:#f7f5f9;
+  --card:#ffffff;
+  --ink:#2a2433;
+  --muted:#716a7c;
+  --right:#1e7a55;
+  --right-bg:#e1f1e9;
+  --wrong:#b03a2e;
+  --wrong-bg:#fae7e3;
+  --line:#e2dbea;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;
+}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--coral),var(--coral-soft));z-index:999;transition:width .1s linear}
+nav#topnav{
+  position:sticky;top:0;z-index:900;background:var(--plum);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+  padding:8px 10px;box-shadow:0 2px 10px rgba(44,24,68,.35);
+}
+nav#topnav a{
+  color:#e3d8f0;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:20px;
+  transition:.2s;
+}
+nav#topnav a:hover{background:var(--plum-soft);color:var(--coral-soft)}
+header.hero{
+  background:linear-gradient(135deg,var(--plum-deep),var(--plum));
+  color:#fff;text-align:center;padding:56px 20px 44px;
+}
+header.hero .badge-line{font-size:14px;color:var(--coral-soft);letter-spacing:2px;margin-bottom:10px}
+header.hero h1{font-size:38px;letter-spacing:3px;margin-bottom:12px}
+header.hero h1 .gold{color:var(--coral)}
+header.hero p.sub{color:#cdbde0;font-size:17px;max-width:760px;margin:0 auto 8px}
+header.hero .meta{margin-top:16px;display:inline-block;border:1px solid var(--coral);color:var(--coral-soft);padding:6px 18px;border-radius:24px;font-size:14px}
+.hero-svg{margin:22px auto 0;max-width:560px;display:block}
+.hook{
+  max-width:780px;margin:26px auto 0;background:rgba(232,106,60,.12);
+  border:1px dashed var(--coral);border-radius:14px;padding:14px 18px;font-size:16px;color:#f6ddd0;text-align:left;
+}
+main{max-width:980px;margin:0 auto;padding:26px 16px 60px}
+section{background:var(--card);border-radius:18px;padding:28px 26px;margin-bottom:26px;box-shadow:0 4px 14px rgba(74,44,109,.08)}
+section h2{font-size:24px;color:var(--plum);margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+section h2 .min{font-size:13px;background:var(--coral);color:#fff;border-radius:12px;padding:2px 10px;font-weight:normal}
+h3{color:var(--plum);font-size:18px;margin:18px 0 8px}
+p{margin:8px 0}
+.hl{background:linear-gradient(transparent 60%,var(--coral-soft) 60%);font-weight:bold;padding:0 2px}
+.defbox{
+  border-left:5px solid var(--coral);background:#fdf4ee;border-radius:0 12px 12px 0;
+  padding:14px 18px;margin:14px 0;
+}
+.mnemonic{
+  margin-top:18px;background:#fdf1e8;border-left:6px solid var(--coral);border-radius:0 12px 12px 0;
+  padding:12px 16px;font-size:17px;color:#9c4a1f;font-weight:bold;
+}
+.tl{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tl .seg{
+  flex:1;min-width:90px;background:#f7f3fb;border:1px solid var(--line);border-radius:10px;
+  padding:10px 8px;text-align:center;font-size:13px;transition:.2s;
+}
+.tl .seg:hover{transform:translateY(-3px);box-shadow:0 6px 12px rgba(74,44,109,.12)}
+.tl .seg b{display:block;color:var(--plum);font-size:14px}
+.tl .seg .t{color:var(--coral);font-weight:bold}
+.goals{list-style:none}
+.goals li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fcfbfe}
+.goals li::before{content:"🎯 ";margin-right:4px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.case{
+  border:1px solid var(--line);border-radius:14px;padding:16px;background:#fcfbfe;
+  transition:.2s;
+}
+.case:hover{transform:translateY(-3px);box-shadow:0 8px 16px rgba(74,44,109,.12)}
+.case .em{font-size:26px}
+.case h4{color:var(--plum);margin:6px 0;font-size:16px}
+.case p{font-size:14px;color:var(--muted)}
+.case .tag{display:inline-block;font-size:12px;color:var(--coral);border:1px solid var(--coral);border-radius:10px;padding:0 8px;margin-top:8px}
+.game{
+  border:2px dashed var(--coral);border-radius:16px;padding:20px;margin-top:16px;background:#fffaf5;
+}
+.game h3{margin-top:0}
+button.btn{
+  background:var(--plum);color:#fff;border:none;border-radius:10px;padding:10px 20px;
+  font-size:15px;cursor:pointer;transition:.2s;font-family:inherit;
+}
+button.btn:hover{background:var(--plum-soft);transform:translateY(-2px);box-shadow:0 6px 12px rgba(74,44,109,.25)}
+button.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button.btn.gold{background:var(--coral);color:#fff;font-weight:bold}
+button.btn.gold:hover{background:#f07c50}
+button.btn.ghost{background:#fff;color:var(--plum);border:1px solid var(--plum)}
+button.btn.ghost:hover{background:#f4effa}
+.fb{display:none;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
+.fb.show{display:block;animation:pop .25s}
+.fb.ok{background:var(--right-bg);color:var(--right);border:1px solid var(--right)}
+.fb.no{background:var(--wrong-bg);color:var(--wrong);border:1px solid var(--wrong)}
+.fb.info{background:#f4effa;color:var(--plum);border:1px solid var(--plum-soft)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.done{
+  display:none;margin-top:14px;background:var(--right-bg);border:1px solid var(--right);color:var(--right);
+  border-radius:12px;padding:10px 16px;font-weight:bold;
+}
+.done.show{display:inline-block;animation:pop .3s}
+/* 偏好反转实验室 */
+.labq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:#fcfbfe}
+.labq .lq{font-weight:bold;color:var(--plum);margin-bottom:10px;font-size:15px}
+.labq .lopts{display:flex;gap:10px;flex-wrap:wrap}
+.labq .lopts button{
+  flex:1;min-width:180px;border:1px solid var(--plum);background:#fff;color:var(--plum);border-radius:10px;
+  padding:10px;font-size:14px;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.labq .lopts button:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(74,44,109,.15)}
+.labq .lopts button.picked{border-color:var(--coral);background:#fdf4ee;box-shadow:inset 0 0 0 1px var(--coral);font-weight:bold}
+.labq .lopts button:disabled{cursor:default;transform:none;box-shadow:none;opacity:.75}
+.verdict{margin-top:14px;border:1px solid var(--coral);background:#fffaf5;border-radius:12px;padding:14px 16px;display:none}
+.verdict.show{display:block;animation:pop .3s}
+.verdict h4{color:var(--plum);margin-bottom:6px}
+.verdict p{font-size:14px}
+/* 擂台 */
+.arena-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.acard{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfbfe}
+.acard .qtxt{font-size:15px;min-height:66px}
+.acard .opts{display:flex;gap:8px;margin-top:10px}
+.acard .opts button{
+  flex:1;border:1px solid var(--plum);background:#fff;color:var(--plum);border-radius:10px;
+  padding:8px 6px;font-size:13px;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.acard .opts button:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(74,44,109,.15)}
+.acard .opts button.right{background:var(--right-bg);border-color:var(--right);color:var(--right);font-weight:bold}
+.acard .opts button.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}
+.acard .opts button:disabled{cursor:default;transform:none;box-shadow:none;opacity:.85}
+.acard .afb{display:none;font-size:13px;margin-top:8px;border-radius:8px;padding:8px 10px;background:#f4effa;color:var(--plum)}
+.acard .afb.show{display:block;animation:pop .25s}
+table.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--plum);color:#fff}
+table.cmp tr:nth-child(even) td{background:#f8f5fb}
+.judge{margin-top:16px;border:1px solid var(--coral);background:#fffaf2;border-radius:12px;padding:14px 16px}
+/* 闯关 */
+#quiz .q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:#fcfbfe}
+#quiz .q .qt{font-weight:bold;color:var(--plum);margin-bottom:8px}
+#quiz .q .qt .qn{color:var(--coral);margin-right:6px}
+#quiz .qo{
+  display:block;border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:6px 0;
+  cursor:pointer;transition:.15s;background:#fff;font-size:15px;
+}
+#quiz .qo:hover{border-color:var(--plum-soft);transform:translateX(3px)}
+#quiz .qo.picked{border-color:var(--coral);background:#fdf8f3;box-shadow:inset 0 0 0 1px var(--coral)}
+#quiz .qo.right{border-color:var(--right);background:var(--right-bg);color:var(--right);font-weight:bold}
+#quiz .qo.wrong{border-color:var(--wrong);background:var(--wrong-bg);color:var(--wrong)}
+#quiz .q .fb{font-size:14px}
+.pair-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.pair-row .pl{flex:1;min-width:230px;font-size:15px}
+.pair-row select{
+  border:1px solid var(--plum-soft);border-radius:8px;padding:7px 10px;font-size:14px;font-family:inherit;
+  background:#fff;color:var(--ink);min-width:170px;
+}
+.pair-row select.right{border-color:var(--right);background:var(--right-bg)}
+.pair-row select.wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+.qbar{position:sticky;bottom:14px;background:var(--plum);border-radius:14px;padding:12px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;box-shadow:0 8px 20px rgba(44,24,68,.35)}
+.qbar .score{color:#fff;font-size:16px}
+.qbar .score b{color:var(--coral-soft);font-size:22px}
+#badgeArea{color:var(--coral-soft);font-size:15px}
+.quiz-note{font-size:13px;color:var(--muted);margin-top:6px}
+.tips li{margin:10px 0;padding-left:6px}
+.hw{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fcfbfe}
+.video{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fcfbfe}
+.video a{color:var(--coral);font-weight:bold;text-decoration:none}
+.video a:hover{text-decoration:underline}
+.video .tag{display:inline-block;font-size:12px;color:var(--plum);border:1px solid var(--plum);border-radius:10px;padding:0 8px;margin-left:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fcfbfe}
+summary{cursor:pointer;font-weight:bold;color:var(--plum);font-size:16px}
+table.plan{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.plan th,table.plan td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.plan th{background:var(--plum);color:#fff}
+table.plan tr:nth-child(even) td{background:#f8f5fb}
+.tnote{margin-top:14px;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 10px 40px}
+@media (max-width:640px){
+  header.hero h1{font-size:26px}
+  section{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="topnav">
+  <a href="#concept">核心概念</a>
+  <a href="#cases">生活案例</a>
+  <a href="#lab">反转实验室</a>
+  <a href="#distinguish">概念辨析</a>
+  <a href="#arena">拆招擂台</a>
+  <a href="#quiz">综合闯关</a>
+  <a href="#tips">要点总结</a>
+  <a href="#homework">课后作业</a>
+  <a href="#videos">拓展视频</a>
+  <a href="#teacher">教师教案</a>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="badge-line">行为经济学 · 自我控制 · 专题课件</div>
+  <h1>双曲贴现<br><span class="gold">为什么"明天的我"总背叛"今天的我"</span></h1>
+  <p class="sub">Hyperbolic Discounting ——<br>健身卡办了不去、DDL 前夜才爆发、"再看一条就睡"……都是同一个心理机制在捣鬼。</p>
+  <div class="meta">🕐 40 分钟 · 1 课时 · 大学选修课 / 成人通识</div>
+  <svg class="hero-svg" viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="沙漏与双曲线插画">
+    <!-- 沙漏 -->
+    <g transform="translate(90,18)">
+      <polygon points="-35,0 35,0 6,52 -6,52" fill="#6b4a94"/>
+      <polygon points="-35,110 35,110 6,58 -6,58" fill="#6b4a94"/>
+      <polygon points="-16,10 16,10 0,46" fill="#e86a3c"/>
+      <polygon points="-24,102 24,102 8,64 -8,64" fill="#e86a3c"/>
+      <rect x="-40" y="-6" width="80" height="8" rx="4" fill="#f6b78f"/>
+      <rect x="-40" y="108" width="80" height="8" rx="4" fill="#f6b78f"/>
+      <text x="0" y="140" text-anchor="middle" font-size="13" fill="#cdbde0">"明天再开始"</text>
+    </g>
+    <!-- 双曲贴现曲线 vs 指数贴现曲线 -->
+    <g transform="translate(240,20)">
+      <line x1="0" y1="105" x2="260" y2="105" stroke="#cdbde0" stroke-width="1.5"/>
+      <line x1="0" y1="105" x2="0" y2="0" stroke="#cdbde0" stroke-width="1.5"/>
+      <path d="M0,8 C40,20 60,60 90,85 C130,98 200,102 258,104" fill="none" stroke="#e86a3c" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M0,8 C80,45 160,80 258,100" fill="none" stroke="#6b4a94" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <text x="150" y="40" font-size="12" fill="#f6b78f">双曲贴现：当下断崖式贬值</text>
+      <text x="120" y="78" font-size="12" fill="#cdbde0">指数贴现：匀速贬值（理性人）</text>
+      <text x="262" y="108" font-size="11" fill="#cdbde0">时间</text>
+    </g>
+  </svg>
+  <div class="hook">⏳ 课前之问：假设现在可以选——<b>今天拿走 ¥100</b>，或者 <b>7 天后拿走 ¥110</b>，你选哪个？再换一题：<b>30 天后拿 ¥100</b>，或者 <b>37 天后拿 ¥110</b>？注意你的两个答案——这节课结束时，你会发现它们"打架"了。</div>
+</header>
+
+<main>
+
+<!-- 时间轴 -->
+<section id="timeline">
+  <h2>🗺️ 本课路线图 <span class="min">共 40 分钟</span></h2>
+  <div class="tl">
+    <div class="seg"><b>导入</b>两笔钱的选择<span class="t">3'</span></div>
+    <div class="seg"><b>核心概念</b>双曲贴现<span class="t">6'</span></div>
+    <div class="seg"><b>生活案例</b>你身边全是它<span class="t">8'</span></div>
+    <div class="seg"><b>反转实验室</b>测测你自己<span class="t">6'</span></div>
+    <div class="seg"><b>概念辨析</b>别认错亲戚<span class="t">5'</span></div>
+    <div class="seg"><b>拆招擂台</b>8 场景判断<span class="t">5'</span></div>
+    <div class="seg"><b>综合闯关</b>25 分挑战<span class="t">5'</span></div>
+    <div class="seg"><b>总结作业</b>带走三句话<span class="t">2'</span></div>
+  </div>
+</section>
+
+<!-- 学习目标 -->
+<section id="goals">
+  <h2>🎯 学习目标</h2>
+  <ul class="goals">
+    <li><b>说出</b>双曲贴现的定义与"偏好反转"现象，并解释它和理性人模型（指数贴现）的区别；</li>
+    <li><b>识别</b>健身、储蓄、拖延、熬夜、分期消费等生活场景中的双曲贴现；</li>
+    <li><b>辨析</b>双曲贴现 vs 损失厌恶 vs 沉没成本 vs 拖延症，不再混淆；</li>
+    <li><b>掌握</b>三大破解策略：承诺机制、即时反馈、if-then 计划——并为自己设计一个。</li>
+  </ul>
+</section>
+
+<!-- 模块一：核心概念 -->
+<section id="concept">
+  <h2>📖 模块一 · 核心概念：被"当下"绑架的大脑 <span class="min">第 3–9 分钟</span></h2>
+
+  <div class="defbox">
+    <b>双曲贴现（Hyperbolic Discounting）</b>：人们对价值的评估随时间推移而下降，但下降的方式<span class="hl">不是匀速的</span>——近在眼前的奖励被疯狂高估，未来的奖励被大幅打折。结果：同样一段等待，发生在"现在"就忍不了，发生在"未来"就无所谓，于是<b>偏好会随时间反转</b>，计划永远追不上变化。
+  </div>
+
+  <h3>⏰ 偏好反转：你的两个答案"打架"了吗</h3>
+  <p>课前两题，等待时长一模一样（都是 7 天）：</p>
+  <p>· <b>今天 ¥100 vs 7 天后 ¥110</b>——很多人选"今天就拿"；</p>
+  <p>· <b>30 天后 ¥100 vs 37 天后 ¥110</b>——同样这批人却愿意"多等 7 天拿 ¥110"。</p>
+  <p>如果 30 天后的决定是理性的，那么当"30 天后"变成"今天"时，你应该做同样的选择。可到了那天，你又想"今天先拿"——<b>计划中的你选了耐心，行动中的你选了冲动</b>。这就是双曲贴现的签名：<span class="hl">时间不一致性</span>。</p>
+
+  <h3>📉 两种"贬值曲线"</h3>
+  <p><b>指数贴现</b>（经济学假设的"理性人"）：价值随时间匀速打折，偏好永远一致，说等就等。<br><b>双曲贴现</b>（真实的人类）：曲线在眼前这段陡然下坠——"现在"和"待会儿"之间的差距，远远大于"下个月"和"下个月零八天"之间的差距。<b>大脑对"近"的敏感度远超"远"</b>。</p>
+
+  <h3>🧠 一句话机制</h3>
+  <p>大脑里住着两个"我"：<b>现在的我想要立刻爽</b>（刷剧、奶茶、躺平），<b>未来的我想要长期好</b>（健康、存款、成绩）。双曲贴现让"现在的我"永远嗓门更大——直到 deadline 前夜，"未来的我"才夺过方向盘。</p>
+
+  <div class="mnemonic">💡 口诀：近在眼前全放大，远在天边都打码；计划败给"就现在"，反转才是它签名。</div>
+</section>
+
+<!-- 模块二：生活案例 -->
+<section id="cases">
+  <h2>🏠 模块二 · 你身边全是它 <span class="min">第 9–17 分钟</span></h2>
+  <p>八个案例，每个都问一句：<b>"现在的我"赢了，还是"未来的我"赢了？</b></p>
+
+  <div class="cases">
+    <div class="case">
+      <div class="em">🍬</div>
+      <h4>棉花糖实验</h4>
+      <p>斯坦福经典实验：孩子面前一颗棉花糖，忍住 15 分钟不吃就能得到两颗。当场抓耳挠腮的孩子，正是"现在的我"最生动的写照。追踪研究发现，能坚持等待的孩子日后学业、健康表现更好——但重点不是"意志力天注定"，而是<b>会等待的孩子都在用策略</b>（把糖想象成云朵、唱歌转移注意）。</p>
+      <span class="tag">经典实验 · 延迟满足</span>
+    </div>
+    <div class="case">
+      <div class="em">🏋️</div>
+      <h4>健身卡年卡的真相</h4>
+      <p>办卡时你想的是"一年后的马甲线"，付钱那一刻无比痛快；真到该去的日子，"今天好累，明天再去"。健身房经济模型的一部分就是赌你<b>高估未来的自己</b>——卖年卡比卖次卡赚得多，因为大多数人来的次数远低于想象。</p>
+      <span class="tag">健康 · 高估未来的自己</span>
+    </div>
+    <div class="case">
+      <div class="em">🌙</div>
+      <h4>月光与"下个月再存"</h4>
+      <p>每月都想"这个月先花，下个月一定存"，下个月永远是下个月。Thaler 和 Benartzi 的"<b>明日多存</b>"（Save More Tomorrow）计划破解了它：让员工承诺<b>未来加薪时</b>自动多存一部分——因为是用"未来的钱"做承诺，"现在的我"不心疼。参与者的储蓄率从 3.5% 一路升到 13.6%。</p>
+      <span class="tag">储蓄 · 承诺机制</span>
+    </div>
+    <div class="case">
+      <div class="em">📱</div>
+      <h4>"再看一条就睡"</h4>
+      <p>短视频的自动连播，让"下一条"永远免费、永远即时。每一条都在兑现"现在的小快乐"，而代价（熬夜、明早起不来）全部推给"未来的我"——双曲贴现最爱的产品形态：<b>即时奖励、延迟账单</b>。</p>
+      <span class="tag">手机 · 即时奖励</span>
+    </div>
+    <div class="case">
+      <div class="em">📝</div>
+      <h4>DDL 前夜的奇迹</h4>
+      <p>论文提前一个月布置，前 29 天"还早"，最后一晚通宵爆发。因为截止日还很远时，它的"痛苦"被打了骨折；直到近到眼前，痛感才真实。研究发现，<b>自己设定的分段小截止</b>（每周交一节）能显著改善成绩——把遥远的痛感提前化。</p>
+      <span class="tag">学习 · 拖延</span>
+    </div>
+    <div class="case">
+      <div class="em">🎬</div>
+      <h4>为今晚选片 vs 为下周选片</h4>
+      <p>实验让学生为"今晚"选电影，多数选爆米花大片；为"下周五"选，多数选《辛德勒名单》这类经典片。<b>为未来的自己做计划时，我们都是品位高尚的人</b>——可下周五真的到来时，又默默点开了爆米花大片。</p>
+      <span class="tag">娱乐 · 偏好反转</span>
+    </div>
+    <div class="case">
+      <div class="em">💳</div>
+      <h4>花呗分期与"先享后付"</h4>
+      <p>"每月只要 ¥88"——把消费的快感拉到现在，把账单的痛感切成 12 份撒向未来。这是商业世界对双曲贴现的精准狙击：<b>享受即时化、代价碎片化、支付未来化</b>。看懂这个结构，你就看懂了"先享后付"（BNPL）的生意经。</p>
+      <span class="tag">消费 · 商家如何利用</span>
+    </div>
+    <div class="case">
+      <div class="em">🚬</div>
+      <h4>"最后一根"循环</h4>
+      <p>戒烟者的深夜独白："就这一根，明天正式开始戒。"每个"明天"都真心诚意，每个"今天"都重蹈覆辙。双曲贴现最狡猾的地方：<b>每次屈服都是"最后一次"，所以永远有下一次</b>。破解靠的不是更狠的发誓，而是把"一根"的门槛物理上撤掉。</p>
+      <span class="tag">习惯 · 破解思路</span>
+    </div>
+  </div>
+
+  <div class="mnemonic">💡 共同结构：奖励现在兑现 + 代价未来支付 = 双曲贴现的温床；反过来用，就是破解之道。</div>
+</section>
+
+<!-- 游戏一：偏好反转实验室 -->
+<section id="lab">
+  <h2>🧪 互动实验 · 偏好反转实验室 <span class="min">第 17–23 分钟</span></h2>
+  <p>凭直觉回答 4 个选择题，没有对错。答完后，系统会比对你的答案——看看"现在的你"和"未来的你"是不是同一个人。</p>
+
+  <div class="game">
+    <h3>⏱️ 四道选择题（凭直觉，诚实作答）</h3>
+
+    <div class="labq" id="lq0">
+      <div class="lq">第 1 题：你现在可以选——</div>
+      <div class="lopts">
+        <button onclick="labPick(0,'A',this)">A. 今天立刻拿 ¥100</button>
+        <button onclick="labPick(0,'B',this)">B. 7 天后拿 ¥110</button>
+      </div>
+    </div>
+
+    <div class="labq" id="lq1">
+      <div class="lq">第 2 题：假如是两笔未来的钱——</div>
+      <div class="lopts">
+        <button onclick="labPick(1,'A',this)">A. 30 天后拿 ¥100</button>
+        <button onclick="labPick(1,'B',this)">B. 37 天后拿 ¥110</button>
+      </div>
+    </div>
+
+    <div class="labq" id="lq2">
+      <div class="lq">第 3 题：为<b>今晚</b>选一部电影——</div>
+      <div class="lopts">
+        <button onclick="labPick(2,'A',this)">A. 爆米花动作大片</button>
+        <button onclick="labPick(2,'B',this)">B. 获奖经典文艺片</button>
+      </div>
+    </div>
+
+    <div class="labq" id="lq3">
+      <div class="lq">第 4 题：为<b>下周五晚上</b>选一部电影——</div>
+      <div class="lopts">
+        <button onclick="labPick(3,'A',this)">A. 爆米花动作大片</button>
+        <button onclick="labPick(3,'B',this)">B. 获奖经典文艺片</button>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict">
+      <h4>🔬 你的答案分析报告</h4>
+      <p id="verdictMoney"></p>
+      <p id="verdictMovie" style="margin-top:8px"></p>
+      <p style="margin-top:10px;font-size:13px;color:var(--muted)">全班统计：第 1 题选 A 的人通常远多于第 2 题选 A；第 3 题选 A 的人通常远多于第 4 题选 A——群体层面上，这就是双曲贴现的形状。</p>
+    </div>
+
+    <div class="done" id="labDone">✔ 实验完成——你刚刚亲手摸到了自己大脑里那条"断崖式"的贬值曲线。</div>
+    <div style="margin-top:12px"><button class="btn ghost" onclick="resetLab()">重新作答</button></div>
+  </div>
+</section>
+
+<!-- 模块三：概念辨析 -->
+<section id="distinguish">
+  <h2>⚖️ 模块三 · 别认错"亲戚" <span class="min">第 23–28 分钟</span></h2>
+
+  <table class="cmp">
+    <tr><th style="width:17%">概念</th><th style="width:29%">问题出在哪</th><th style="width:26%">典型长相</th><th>一句话区分</th></tr>
+    <tr>
+      <td><b>双曲贴现</b></td>
+      <td><b>时间</b>维度上高估当下、低估未来，偏好会反转</td>
+      <td>办卡不去、"明天再开始"</td>
+      <td>计划与行动打架，是因为"现在"特别香</td>
+    </tr>
+    <tr>
+      <td><b>损失厌恶</b></td>
+      <td><b>得失</b>维度上，损失的痛苦大于等额获得的快乐</td>
+      <td>死扛亏损股、不敢止损</td>
+      <td>它比较的是"得与失"，不是"现在与未来"</td>
+    </tr>
+    <tr>
+      <td><b>沉没成本</b></td>
+      <td>已付出且收不回的成本，绑架了新决策</td>
+      <td>电影难看还硬看完</td>
+      <td>它看向"已经泼出去的水"，与时间偏好无关</td>
+    </tr>
+    <tr>
+      <td><b>拖延症</b></td>
+      <td>推迟行动的<b>行为结果</b>（可能是双曲贴现+完美主义+恐惧的混合产物）</td>
+      <td>DDL 前夜才开工</td>
+      <td>拖延是"症状"，双曲贴现是可能的"病根"之一</td>
+    </tr>
+  </table>
+
+  <h3>🛡️ 三大破解策略</h3>
+  <div class="judge">
+    <p><b>策略一：承诺机制——趁"未来的我"掌权时锁死退路。</b>奥德修斯让水手把自己绑在桅杆上听海妖歌声。现代版：工资到账自动转账、提前报名缴费、公开承诺、和朋友对赌押金。<b>核心：不给"现在的我"留反悔的余地。</b></p>
+    <p><b>策略二：即时反馈——把未来的大奖励切成现在的小奖励。</b>大目标拆小（论文→今天写 300 字）、打卡可视化、番茄钟即时打勾。让"现在的我"也能尝到甜头，就不需要苦等"未来的我"来救场。</p>
+    <p><b>策略三：if-then 计划——给冲动预设自动程序。</b>"<b>如果</b>到了 23:00，<b>那么</b>我立刻放下手机去刷牙。"研究（Gollwitzer）发现这种"执行意图"能把目标达成率提高 2-3 倍，因为它把决定权从"当时的我"手里提前拿走了。</p>
+  </div>
+
+  <div class="mnemonic">💡 口诀：承诺锁退路，奖励切小块，冲动设程序；别跟"现在的你"讲道理，给他设规则。</div>
+</section>
+
+<!-- 游戏二：拆招擂台 -->
+<section id="arena">
+  <h2>🥊 互动擂台 · 谁是双曲贴现的"帮凶" <span class="min">第 28–33 分钟</span></h2>
+  <p>8 个场景，判断：🅰 <b>在喂养双曲贴现</b>（即时享受/拖延陷阱）还是 🅱 <b>在驯服它</b>（有效的破解策略）？</p>
+
+  <div class="game">
+    <h3>🏟️ 拆招擂台 <span id="arenaScore" style="font-size:14px;color:var(--muted)">（0 / 8）</span></h3>
+    <div class="arena-grid" id="arenaGrid"></div>
+    <div class="done" id="arenaDone">✔ 已通关</div>
+    <div style="margin-top:12px"><button class="btn ghost" onclick="resetArena()">重新挑战</button></div>
+  </div>
+</section>
+
+<!-- 综合闯关 -->
+<section id="quiz">
+  <h2>🏆 综合闯关 · 25 分挑战 <span class="min">第 33–38 分钟</span></h2>
+  <p>单选 6 题（每题 1 分）+ 多选 4 题（每题 2 分，漏选得 1 分、错选不得分）+ 配对 11 空（每空 1 分）。作答后点击底部「提交判分」。</p>
+
+  <h3>一、单选题（每题 1 分，共 6 分）</h3>
+
+  <div class="q" data-type="s" data-a="1">
+    <div class="qt"><span class="qn">1.</span>双曲贴现最核心的特征是：</div>
+    <span class="qo">A. 人们完全不考虑未来</span>
+    <span class="qo">B. 价值随时间的贬值不是匀速的——越靠近当下折扣越狠，导致偏好随时间反转</span>
+    <span class="qo">C. 人们总是选择更大的金额</span>
+    <span class="qo">D. 人们对损失的厌恶大于获得</span>
+    <div class="fb info">关键在"不均匀"：现在与待会儿之间的差距，远大于下个月与下个月零八天的差距。</div>
+  </div>
+
+  <div class="q" data-type="s" data-a="2">
+    <div class="qt"><span class="qn">2.</span>"今天 ¥100 vs 7 天后 ¥110"选了今天；但"30 天后 ¥100 vs 37 天后 ¥110"却愿意多等 7 天。这说明：</div>
+    <span class="qo">A. 这个人算术不好</span>
+    <span class="qo">B. 110 元在未来显得更值钱</span>
+    <span class="qo">C. 偏好随时间发生了反转——这是时间不一致性，双曲贴现的签名</span>
+    <span class="qo">D. 这个人风险偏好改变了</span>
+    <div class="fb info">同样是多等 7 天，发生在"现在"忍不了、推到"未来"就愿意——计划中的你和行动中的你不是一个人。</div>
+  </div>
+
+  <div class="q" data-type="s" data-a="1">
+    <div class="qt"><span class="qn">3.</span>斯坦福棉花糖实验主要测量的是：</div>
+    <span class="qo">A. 孩子对糖果的喜好程度</span>
+    <span class="qo">B. 延迟满足的能力——能否为了未来更大的奖励忍住当下的诱惑</span>
+    <span class="qo">C. 孩子的家庭经济状况</span>
+    <span class="qo">D. 孩子对权威的服从</span>
+    <div class="fb info">忍住 15 分钟换两颗糖，测的就是"现在的我"能否为"未来的我"让路。</div>
+  </div>
+
+  <div class="q" data-type="s" data-a="2">
+    <div class="qt"><span class="qn">4.</span>"明日多存"（Save More Tomorrow）计划能大幅提升储蓄率，其关键在于：</div>
+    <span class="qo">A. 给员工大幅加薪</span>
+    <span class="qo">B. 用意志力说服员工省钱</span>
+    <span class="qo">C. 让员工用"未来加薪的钱"提前做承诺，并自动执行——绕开了"现在的我"</span>
+    <span class="qo">D. 给员工上理财课</span>
+    <div class="fb info">用未来的钱做承诺 + 自动转账执行，"现在的我"既不心疼也没机会反悔。</div>
+  </div>
+
+  <div class="q" data-type="s" data-a="1">
+    <div class="qt"><span class="qn">5.</span>奥德修斯让水手把自己绑在桅杆上，以便安全聆听海妖的歌声。这在行为经济学中叫：</div>
+    <span class="qo">A. 沉没成本</span>
+    <span class="qo">B. 承诺机制——趁理智时锁死未来的退路</span>
+    <span class="qo">C. 锚定效应</span>
+    <span class="qo">D. 社会证明</span>
+    <div class="fb info">他知道自己到时候一定扛不住，所以提前剥夺"未来的自己"的选择权。</div>
+  </div>
+
+  <div class="q" data-type="s" data-a="0">
+    <div class="qt"><span class="qn">6.</span>健身房热衷于推销年卡而不是次卡，其商业逻辑是：</div>
+    <span class="qo">A. 赌顾客会高估未来的自己——付钱时豪情万丈，实际来的次数远低于想象</span>
+    <span class="qo">B. 年卡的制作成本更低</span>
+    <span class="qo">C. 年卡顾客锻炼效果更好</span>
+    <span class="qo">D. 法律规定只能卖年卡</span>
+    <div class="fb info">办卡那一刻，"一年后的马甲线"战胜了理智；而双曲贴现保证了大多数人不会真的常来。</div>
+  </div>
+
+  <h3>二、多选题（每题 2 分，共 8 分）</h3>
+  <p class="quiz-note">评分规则：全部选对得 2 分；只选对部分（且没有错选）得 1 分；有错选不得分。</p>
+
+  <div class="q" data-type="m" data-a="0,1,2">
+    <div class="qt"><span class="qn">7.</span>下列哪些现象背后有双曲贴现在起作用？</div>
+    <span class="qo">A. 深夜"再看一条视频就睡"，结果看到两点</span>
+    <span class="qo">B. 论文拖到最后一天才动笔</span>
+    <span class="qo">C. 每月都想存钱，每月都月光</span>
+    <span class="qo">D. 每月工资到账先自动转 10% 进储蓄账户</span>
+    <div class="fb info">D 恰恰是破解双曲贴现的承诺机制，不是它的表现。</div>
+  </div>
+
+  <div class="q" data-type="m" data-a="0,1,2">
+    <div class="qt"><span class="qn">8.</span>对抗双曲贴现的有效策略包括：</div>
+    <span class="qo">A. 工资到账自动转账储蓄（承诺机制）</span>
+    <span class="qo">B. 和朋友对赌押金：没完成目标就发红包（承诺机制）</span>
+    <span class="qo">C. "如果到 23:00，那么立刻放下手机"（if-then 计划）</span>
+    <span class="qo">D. 发誓"我从明天起一定自律"</span>
+    <div class="fb info">D 是空口号——它恰好是最典型的双曲贴现句式："明天"永远是最方便的借口。</div>
+  </div>
+
+  <div class="q" data-type="m" data-a="0,1,2">
+    <div class="qt"><span class="qn">9.</span>商家利用双曲贴现的常见手法有：</div>
+    <span class="qo">A. "先享后付"分期：享受即时化、账单未来化</span>
+    <span class="qo">B. 免费试用到期自动续费：取消的动作被推给"未来的你"</span>
+    <span class="qo">C. 力推健身年卡：赌你高估未来的出勤率</span>
+    <span class="qo">D. 商品明码标价、按月如实结算</span>
+    <div class="fb info">D 没有利用任何时间偏好，属于透明定价。</div>
+  </div>
+
+  <div class="q" data-type="m" data-a="0,1,2">
+    <div class="qt"><span class="qn">10.</span>关于双曲贴现与指数贴现（理性人模型）的区别，正确的有：</div>
+    <span class="qo">A. 指数贴现下偏好始终一致，不会反转</span>
+    <span class="qo">B. 双曲贴现下偏好会随时间反转</span>
+    <span class="qo">C. 双曲贴现更贴近真实人类的行为</span>
+    <span class="qo">D. 两者对人类行为的预测没有差别</span>
+    <div class="fb info">指数贴现是教科书里的"理性人"；双曲贴现是真实世界里办卡不去、DDL 前爆发的你我。</div>
+  </div>
+
+  <h3>三、配对题（每空 1 分，共 11 分）</h3>
+
+  <div class="q" data-type="p">
+    <div class="qt"><span class="qn">11.</span>配对组一：左边的现象 ↔ 右边的概念名称（含复习）</div>
+    <div class="pair-row"><span class="pl">① "减肥从明天正式开始"</span>
+      <select data-a="双曲贴现">
+        <option value="">— 请选择 —</option><option>双曲贴现</option><option>幸存者偏差</option><option>赌徒谬误</option><option>诱饵效应</option><option>折中效应</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">② 根据返航机弹孔决定加固机翼</span>
+      <select data-a="幸存者偏差">
+        <option value="">— 请选择 —</option><option>双曲贴现</option><option>幸存者偏差</option><option>赌徒谬误</option><option>诱饵效应</option><option>折中效应</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">③ 轮盘连开 10 次黑后押红</span>
+      <select data-a="赌徒谬误">
+        <option value="">— 请选择 —</option><option>双曲贴现</option><option>幸存者偏差</option><option>赌徒谬误</option><option>诱饵效应</option><option>折中效应</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">④ "印刷版单订 ¥125"衬托捆绑版大卖</span>
+      <select data-a="诱饵效应">
+        <option value="">— 请选择 —</option><option>双曲贴现</option><option>幸存者偏差</option><option>赌徒谬误</option><option>诱饵效应</option><option>折中效应</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">⑤ 三档会员卡，人人买中间档</span>
+      <select data-a="折中效应">
+        <option value="">— 请选择 —</option><option>双曲贴现</option><option>幸存者偏差</option><option>赌徒谬误</option><option>诱饵效应</option><option>折中效应</option>
+      </select></div>
+    <div class="fb info">① 当下的爽压倒未来的好=双曲贴现；②—⑤ 依次是本系列前四讲的核心概念——概念网越织越密了。</div>
+  </div>
+
+  <div class="q" data-type="p">
+    <div class="qt"><span class="qn">12.</span>配对组二：左边的行为 ↔ "中招了吗？"</div>
+    <div class="pair-row"><span class="pl">① "再看一条视频就睡"，结果看到凌晨两点</span>
+      <select data-a="中招了">
+        <option value="">— 请选择 —</option><option>中招了</option><option>没中招</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">② 工资到账先自动转 10% 进储蓄账户</span>
+      <select data-a="没中招">
+        <option value="">— 请选择 —</option><option>中招了</option><option>没中招</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">③ 被"每月只要 ¥88"打动，分期买了新手机</span>
+      <select data-a="中招了">
+        <option value="">— 请选择 —</option><option>中招了</option><option>没中招</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">④ 把论文拆成"每周五交一节"的分段小截止</span>
+      <select data-a="没中招">
+        <option value="">— 请选择 —</option><option>中招了</option><option>没中招</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">⑤ 办健身年卡，心想"以后我天天来"</span>
+      <select data-a="中招了">
+        <option value="">— 请选择 —</option><option>中招了</option><option>没中招</option>
+      </select></div>
+    <div class="pair-row"><span class="pl">⑥ 跟室友对赌：没早起就给对方发 ¥20 红包</span>
+      <select data-a="没中招">
+        <option value="">— 请选择 —</option><option>中招了</option><option>没中招</option>
+      </select></div>
+    <div class="fb info">中招=奖励现在兑现、代价未来支付；没中招=用承诺机制/即时反馈/分段计划把主动权交给了"未来的我"。</div>
+  </div>
+
+  <div class="qbar">
+    <button class="btn gold" onclick="gradeQuiz()">提交判分</button>
+    <button class="btn ghost" onclick="resetQuiz()">再闯一次</button>
+    <span class="score">得分：<b id="scoreNum">—</b> / 25</span>
+    <span id="badgeArea"></span>
+  </div>
+</section>
+
+<!-- 总结 -->
+<section id="tips">
+  <h2>📌 带走三句话 <span class="min">第 38–40 分钟</span></h2>
+  <ul class="tips">
+    <li><b>1.</b> 大脑对"现在"的估值断崖式虚高——<span class="hl">计划中的你选了耐心，行动中的你选了冲动</span>，这叫偏好反转。</li>
+    <li><b>2.</b> 商家的赚钱公式 = 享受即时化 + 代价未来化；你的防身公式 = 反过来。</li>
+    <li><b>3.</b> 别跟"现在的你"讲道理，给他设规则：<b>承诺机制锁退路、即时反馈切小块、if-then 设程序</b>。</li>
+  </ul>
+  <div class="mnemonic">💡 总口诀：承诺锁退路，奖励切小块，冲动设程序；"明天再开始"是双曲贴现的口头禅。</div>
+</section>
+
+<!-- 作业 -->
+<section id="homework">
+  <h2>📝 课后作业</h2>
+  <div class="hw">
+    <b>作业一（必做）：</b>记录一次本周发生的"偏好反转"时刻（说好只玩 10 分钟、说好明天再开始、说好这个月存钱……），写 150 字：当时的"现在的我"赢了什么？"未来的我"付出了什么？然后为自己设计<b>一个</b>破解策略（承诺机制 / 即时反馈 / if-then 三选一），写清楚具体规则。
+  </div>
+  <div class="hw">
+    <b>作业二（选做）：</b>观察一个 App 或一家店，分析它如何利用双曲贴现赚钱（自动连播？先享后付？年卡预售？），用本课的语言写 100 字拆解它的"赚钱公式"。
+  </div>
+</section>
+
+<!-- 拓展视频 -->
+<section id="videos">
+  <h2>📺 拓展视频（B站）</h2>
+  <div class="video">
+    <a href="https://www.bilibili.com/video/BV1gtyWz7EwA/" target="_blank" rel="noopener">🎬 《尤利西斯契约：为什么在"双曲贴现"的人性本能下，我们只能靠制度捆绑自己？》</a><span class="tag">课后复盘</span>
+    <p style="margin:8px 0 0">呼应本课"破解策略一：承诺机制"——尤利西斯把自己绑在桅杆上对抗海妖歌声，正是"现在的理性"锁住"未来的冲动"。看完思考：视频里讲的"制度捆绑"和本课的对赌押金、锁死闹钟有什么共同原理？</p>
+  </div>
+  <div class="video">
+    <a href="https://www.bilibili.com/video/BV1zqnQ6hEFW/" target="_blank" rel="noopener">💰 《为什么借钱还得还利息，答案是双曲贴现》</a><span class="tag">延伸理解</span>
+    <p style="margin:8px 0 0">用双曲贴现解释利息的本质：今天的钱和明天的钱"价值不对等"。看完思考：这和课上"花呗分期——每月 ¥88 不痛"案例有什么关系？商家和银行分别利用了贴现曲线的哪一段？</p>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">说明：视频为外部链接，需联网打开；课件其余内容离线可用。</p>
+</section>
+
+<!-- 教师教案 -->
+<section id="teacher">
+  <h2>👩‍🏫 教师教案（课前展开）</h2>
+  <details>
+    <summary>点击展开 · 40 分钟教学流程与提示</summary>
+    <table class="plan">
+      <tr><th style="width:18%">环节与时间</th><th style="width:38%">教师活动</th><th>学生活动 / 设计意图</th></tr>
+      <tr><td>导入 0–3'</td><td>抛出"今天 ¥100 vs 7 天后 ¥110"与"30 天后 vs 37 天后"两题，现场举手统计</td><td>凭直觉作答；两题答案对比制造认知冲突</td></tr>
+      <tr><td>概念 3–9'</td><td>揭晓偏好反转；画双曲 vs 指数两条曲线；讲"两个我"的机制</td><td>记录定义与"时间不一致性"；对照自己刚才的答案</td></tr>
+      <tr><td>案例 9–17'</td><td>讲棉花糖、健身卡、月光/明日多存、短视频、DDL、选片实验、花呗分期、戒烟八例；追问"谁赢了"</td><td>在每个案例中识别"现在的我 vs 未来的我"；联系自身</td></tr>
+      <tr><td>实验 17–23'</td><td>组织偏好反转实验室；汇总全班选择比例并投屏讨论</td><td>诚实作答 4 题；在群体数据中看见双曲贴现的形状</td></tr>
+      <tr><td>辨析 23–28'</td><td>用对比表区分双曲贴现/损失厌恶/沉没成本/拖延；带读三大破解策略</td><td>口头填空式跟读；现场为自己写一条 if-then</td></tr>
+      <tr><td>擂台 28–33'</td><td>组织拆招擂台 8 场景；对"发誓自律"类选项重点追问</td><td>区分"喂养双曲贴现"与"驯服它"的行为</td></tr>
+      <tr><td>闯关 33–38'</td><td>发布综合闯关并计时；公布徽章分数线</td><td>独立完成单选/多选/配对；即时诊断</td></tr>
+      <tr><td>总结作业 38–40'</td><td>带读三句话与口诀，布置作业</td><td>齐声复述口诀；课下完成偏好反转日记 + 破解策略设计</td></tr>
+    </table>
+    <div class="tnote">
+      <p><b>常见误区预判：</b>① 学生把双曲贴现等同于"懒/意志力差"——强调这是大脑的结构化时间偏好，人人皆有，策略比自责有用；② 与拖延症混为一谈——拖延是症状，双曲贴现是可能的病根之一。</p>
+      <p><b>追问话术：</b>"你这个计划，是'现在的你'做的还是'未来的你'做的？""等到那天，'现在的你'会同意吗？""商家把哪一步放在了'现在'、哪一步推给了'未来'？"</p>
+      <p><b>板书要点：</b>两条曲线图 / 偏好反转示例 / 三大策略（承诺·即时反馈·if-then）/ 口诀。</p>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  双曲贴现 · 行为经济学互动课件 ｜ 单文件离线版 · 双击即可使用 ｜ 进度仅保存在当前页面
+</footer>
+
+<script>
+/* ===== 顶部进度条 ===== */
+(function(){
+  var bar=document.getElementById('progress'),ticking=false;
+  function upd(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(upd);ticking=true;}});
+  upd();
+})();
+
+/* ===== 游戏一：偏好反转实验室 ===== */
+(function(){
+  var ans=[null,null,null,null];
+  window.labPick=function(i,c,btn){
+    if(ans[i])return;
+    ans[i]=c;
+    btn.classList.add('picked');
+    var sibs=btn.parentElement.querySelectorAll('button');
+    sibs.forEach(function(b){b.disabled=true;});
+    if(ans[0]&&ans[1]&&ans[2]&&ans[3])analyze();
+  };
+  function analyze(){
+    var money=document.getElementById('verdictMoney');
+    var movie=document.getElementById('verdictMovie');
+    if(ans[0]==='A'&&ans[1]==='B'){
+      money.innerHTML='💰 <b>金钱题：你出现了经典的偏好反转！</b>同样是多等 7 天多拿 ¥10，发生在"现在"你选择立刻拿走，推到"未来"你却愿意等——计划中的你 ≠ 行动中的你，这正是双曲贴现的签名。';
+    }else if(ans[0]==='B'&&ans[1]==='B'){
+      money.innerHTML='💰 <b>金钱题：你全程选择了耐心。</b>没有偏好反转——要么你真的很理性，要么请诚实回想：如果 ¥100 此刻真的摆在桌上，你还会这么选吗？';
+    }else if(ans[0]==='A'&&ans[1]==='A'){
+      money.innerHTML='💰 <b>金钱题：你始终选择"先拿"。</b>偏好一致，但注意：第 2 题里 37 天比 30 天只多等 7 天就多 ¥10，这个"年化收益率"其实很高——别让"先拿"变成肌肉记忆。';
+    }else{
+      money.innerHTML='💰 <b>金钱题：你现在愿意等、未来反而不愿等。</b>比较少见的组合，值得下课找老师聊聊你的推理过程。';
+    }
+    if(ans[2]==='A'&&ans[3]==='B'){
+      movie.innerHTML='🎬 <b>选片题：又是一个反转！</b>为"今晚"选爆米花大片，为"下周五"选经典文艺片——为未来的自己做计划时，我们都是品位高尚的人。研究里大多数人跟你一模一样（Read &amp; van Leeuwen）。';
+    }else if(ans[2]==='A'&&ans[3]==='A'){
+      movie.innerHTML='🎬 <b>选片题：爆米花到底。</b>偏好一致——不过可以自问：如果下周要交"经典片鉴赏"作业，第 4 题你还会这么选吗？';
+    }else if(ans[2]==='B'&&ans[3]==='B'){
+      movie.innerHTML='🎬 <b>选片题：全程文艺片。</b>你的"现在的我"和"未来的我"品味统一，令人羡慕——或者今晚试试看是不是真会点开文艺片。';
+    }else{
+      movie.innerHTML='🎬 <b>选片题：今晚文艺、下周爆米花。</b>反向组合，很有意思——也许你是把"今晚"留给了自律，把放松预支给了未来？';
+    }
+    document.getElementById('verdict').classList.add('show');
+    document.getElementById('labDone').classList.add('show');
+    document.getElementById('verdict').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  window.resetLab=function(){
+    ans=[null,null,null,null];
+    document.querySelectorAll('.labq .lopts button').forEach(function(b){
+      b.disabled=false;b.classList.remove('picked');
+    });
+    document.getElementById('verdict').classList.remove('show');
+    document.getElementById('labDone').classList.remove('show');
+  };
+})();
+
+/* ===== 游戏二：拆招擂台 ===== */
+(function(){
+  var scenes=[
+    {t:'"明天开始我一定早起背单词！"——今天继续熬夜刷手机。',a:'A',fb:'在喂养它：把改变全部推给"明天的我"，是双曲贴现最经典的句式。'},
+    {t:'工资到账当天，自动转 10% 进一个取起来很麻烦的储蓄账户。',a:'B',fb:'在驯服它：承诺机制——趁"未来的我"掌权时锁死退路，"现在的我"没机会反悔。'},
+    {t:'花呗分期买手机："每月才 ¥88，等于不要钱。"',a:'A',fb:'在喂养它：享受即时化、账单碎片化撒向未来——这正是商家狙击双曲贴现的公式。'},
+    {t:'把 8000 字论文拆成"每周五晚交一节 1000 字"的分段小截止。',a:'B',fb:'在驯服它：把遥远的痛感提前化，每一周都有小 deadline 盯着。'},
+    {t:'深夜想"赢一把就睡"，连跪之后决定"再来一把回本"。',a:'A',fb:'在喂养它：即时爽感"现在"兑现，熬夜的账单"明早"支付（还叠加了赌徒谬误）。'},
+    {t:'想戒奶茶，跟朋友约定：买一杯就给朋友发 ¥50 红包。',a:'B',fb:'在驯服它：对赌押金让"现在的我"立刻肉疼，诱惑的净收益当场变负。'},
+    {t:'免费试用 7 天，到期自动续费——"到时候我会记得取消的"。',a:'A',fb:'在喂养它："取消"这个麻烦动作被推给未来的你，商家赌的就是你到时候忘/懒。'},
+    {t:'睡前把手机放在客厅充电，卧室只留闹钟。',a:'B',fb:'在驯服它：提高"现在的我"作恶的成本——想刷手机？先起床走到客厅。'}
+  ];
+  var grid=document.getElementById('arenaGrid');
+  var correctCount=0, answered=0;
+  function build(){
+    grid.innerHTML='';correctCount=0;answered=0;
+    document.getElementById('arenaScore').textContent='（0 / 8）';
+    document.getElementById('arenaDone').classList.remove('show');
+    scenes.forEach(function(sc,idx){
+      var card=document.createElement('div');
+      card.className='acard';
+      var q=document.createElement('div');q.className='qtxt';
+      q.textContent=(idx+1)+'. '+sc.t;
+      var opts=document.createElement('div');opts.className='opts';
+      var done=false;
+      [['A','🅰 在喂养双曲贴现'],['B','🅱 在驯服它']].forEach(function(pair){
+        var b=document.createElement('button');
+        b.textContent=pair[1];
+        b.onclick=function(){
+          if(done)return;done=true;
+          var hit=pair[0]===sc.a;
+          if(hit){b.classList.add('right');correctCount++;}
+          else{b.classList.add('wrong');}
+          var btns=opts.querySelectorAll('button');
+          btns.forEach(function(x){x.disabled=true;});
+          if(!hit){btns[sc.a==='A'?0:1].classList.add('right');}
+          var afb=document.createElement('div');
+          afb.className='afb show';
+          afb.textContent=(hit?'✔ 答对。':'✘ 再想想。')+sc.fb;
+          card.appendChild(afb);
+          answered++;
+          document.getElementById('arenaScore').textContent='（'+correctCount+' / 8）';
+          if(answered===8){
+            var d=document.getElementById('arenaDone');
+            d.textContent='✔ 已通关——答对 '+correctCount+'/8'+(correctCount===8?'，完美！"现在的你"已经被你安排得明明白白。':'，错题记得回看解析。');
+            d.classList.add('show');
+          }
+        };
+        opts.appendChild(b);
+      });
+      card.appendChild(q);card.appendChild(opts);
+      grid.appendChild(card);
+    });
+  }
+  window.resetArena=build;
+  build();
+})();
+
+/* ===== 综合闯关：单选/多选/配对 + 判分 + 徽章 ===== */
+(function(){
+  document.querySelectorAll('#quiz .q').forEach(function(q){
+    var type=q.dataset.type;
+    if(type==='s'){
+      var opts=q.querySelectorAll('.qo');
+      opts.forEach(function(o){
+        o.addEventListener('click',function(){
+          opts.forEach(function(x){x.classList.remove('picked');});
+          o.classList.add('picked');
+        });
+      });
+    }else if(type==='m'){
+      q.querySelectorAll('.qo').forEach(function(o){
+        o.addEventListener('click',function(){o.classList.toggle('picked');});
+      });
+    }
+  });
+
+  window.gradeQuiz=function(){
+    var score=0;
+    document.querySelectorAll('#quiz .q').forEach(function(q){
+      var type=q.dataset.type;
+      var fb=q.querySelector('.fb');
+      if(type==='s'){
+        var ans=parseInt(q.dataset.a,10);
+        var opts=q.querySelectorAll('.qo');
+        opts.forEach(function(o,i){
+          o.classList.remove('right','wrong');
+          if(i===ans)o.classList.add('right');
+          else if(o.classList.contains('picked'))o.classList.add('wrong');
+        });
+        var picked=-1;
+        opts.forEach(function(o,i){if(o.classList.contains('picked'))picked=i;});
+        if(picked===ans)score+=1;
+      }else if(type==='m'){
+        var set={};
+        q.dataset.a.split(',').forEach(function(x){set[parseInt(x,10)]=true;});
+        var mopts=q.querySelectorAll('.qo');
+        var hasWrongPick=false, hitCnt=0, ansCnt=Object.keys(set).length;
+        mopts.forEach(function(o,i){
+          o.classList.remove('right','wrong');
+          var p=o.classList.contains('picked');
+          if(set[i])o.classList.add('right');
+          if(p&&set[i])hitCnt++;
+          if(p&&!set[i]){hasWrongPick=true;o.classList.add('wrong');}
+        });
+        if(hasWrongPick)score+=0;
+        else if(hitCnt===ansCnt)score+=2;
+        else if(hitCnt>0)score+=1;
+      }else if(type==='p'){
+        q.querySelectorAll('select').forEach(function(sel){
+          sel.classList.remove('right','wrong');
+          if(sel.value==='')return;
+          if(sel.value===sel.dataset.a){sel.classList.add('right');score+=1;}
+          else sel.classList.add('wrong');
+        });
+      }
+      if(fb)fb.classList.add('show');
+    });
+    document.getElementById('scoreNum').textContent=score;
+    var badge='';
+    if(score>=22)badge='🥇 长期主义赢家——"未来的你"为你点赞！';
+    else if(score>=15)badge='🥈 未来规划师——再巩固一下辨析题。';
+    else badge='🥉 被"现在"绑架的人——别灰心，回看案例与辨析，再闯一次！';
+    document.getElementById('badgeArea').textContent=badge;
+    document.getElementById('scoreNum').scrollIntoView({behavior:'smooth',block:'center'});
+  };
+
+  window.resetQuiz=function(){
+    document.querySelectorAll('#quiz .qo').forEach(function(o){o.classList.remove('picked','right','wrong');});
+    document.querySelectorAll('#quiz select').forEach(function(s){s.value='';s.classList.remove('right','wrong');});
+    document.querySelectorAll('#quiz .fb').forEach(function(f){f.classList.remove('show');});
+    document.getElementById('scoreNum').textContent='—';
+    document.getElementById('badgeArea').textContent='';
+  };
+})();
+</script>
+</body>
+</html>
