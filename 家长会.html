@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--v=2--><title>上海浦东职业技术学院 · 跨境电商25501班家长会</title>
+<style>
+:root{
+  --navy:#0f2d52; --navy2:#1b4670; --gold:#c9a227; --gold2:#e8c95a;
+  --ink:#1a1f2b; --muted:#5a6478; --line:#e3e8f0;
+  --bg:#f4f6fa; --card:#ffffff; --ok:#1c7a4d; --warn:#b45309;
+  --shadow:0 6px 24px rgba(15,45,82,.08);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","微软雅黑",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ 顶部导航 ============ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(15,45,82,.96); backdrop-filter:blur(12px);
+  box-shadow:0 2px 20px rgba(0,0,0,.18);
+}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;gap:28px;height:62px}
+.brand{color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;white-space:nowrap}
+.brand span{color:var(--gold2);font-weight:400;font-size:12.5px;margin-left:8px}
+.nav-links{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  color:#c8d4e4;text-decoration:none;font-size:13.5px;padding:8px 14px;
+  border-radius:20px;white-space:nowrap;transition:.25s;font-weight:500;
+}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-links a.active{background:var(--gold);color:#1a1400;font-weight:700}
+.progress{height:3px;background:rgba(255,255,255,.12);position:relative}
+.progress i{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .1s}
+
+/* ============ 通用区块 ============ */
+section{padding:78px 24px;scroll-margin-top:70px}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{margin-bottom:34px}
+.sec-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;
+  color:var(--gold);background:rgba(201,162,39,.1);padding:5px 13px;border-radius:14px;
+  border:1px solid rgba(201,162,39,.3)}
+.sec-title{font-size:32px;font-weight:800;margin:12px 0 8px;letter-spacing:-.5px}
+.sec-desc{color:var(--muted);font-size:15px;max-width:820px}
+
+/* ============ 1 欢迎页 ============ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;background:var(--navy);padding:100px 24px 70px;
+}
+.hero-bg{position:absolute;inset:0;opacity:.16;
+  background-image:radial-gradient(circle at 18% 22%,#e8c95a 0,transparent 42%),
+                   radial-gradient(circle at 84% 78%,#3a7bd5 0,transparent 45%),
+                   repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.hero-inner{position:relative;z-index:2;max-width:1240px;width:100%;
+  display:grid;grid-template-columns:.95fr 1.15fr;gap:48px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;
+  color:var(--gold2);background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.35);
+  padding:7px 16px;border-radius:22px;margin-bottom:22px}
+.hero h1{font-size:clamp(34px,4.6vw,58px);color:#fff;font-weight:900;line-height:1.24;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--gold2);display:block}
+.hero-sub{color:#bccde3;font-size:18px;font-weight:600;line-height:1.85;margin-top:20px;max-width:540px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-meta span{font-size:14.5px;font-weight:700;color:#d8e4f4;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.13);padding:7px 14px;border-radius:8px}
+.hero-notice{margin-top:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+  border-left:3px solid var(--gold);border-radius:12px;padding:18px 22px}
+.hero-notice h3{color:var(--gold2);font-size:15.5px;font-weight:800;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px}
+.hero-notice p{color:#d3dfef;font-size:16px;font-weight:600;display:flex;gap:12px;margin-top:9px;line-height:1.8}
+.hero-notice p b{color:var(--gold2);flex:none;font-weight:900}
+.video-box{border-radius:18px;overflow:hidden;background:#000;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);position:relative}
+.video-box video{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#000}
+.video-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 22px 16px;
+  background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;
+  font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#ff5f57;flex:none;
+  animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  color:#7f95b3;font-size:12.5px;letter-spacing:1px;z-index:2;text-align:center}
+.scroll-hint i{display:block;width:1px;height:26px;background:linear-gradient(#7f95b3,transparent);
+  margin:8px auto 0;animation:down 1.9s infinite}
+@keyframes down{0%{opacity:0;transform:translateY(-6px)}50%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+
+/* ============ 卡片 ============ */
+.card{background:var(--card);border-radius:var(--r);padding:26px 28px;
+  box-shadow:var(--shadow);border:1px solid var(--line)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:980px){.g2,.g3,.g4,.g5{grid-template-columns:1fr 1fr}.hero-inner{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+
+/* 指标卡 */
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--navy2)}
+.stat.g:before{background:var(--gold)}
+.stat .k{font-size:13px;color:var(--muted);font-weight:500}
+.stat .v{font-size:30px;font-weight:800;color:var(--navy);margin:6px 0 2px;letter-spacing:-1px}
+.stat .v small{font-size:15px;font-weight:600;color:var(--muted);margin-left:2px}
+.stat .d{font-size:12.5px;color:var(--muted)}
+
+/* 时间轴 */
+.timeline{position:relative;padding-left:30px}
+.timeline:before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--navy2),var(--gold))}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-item:before{content:'';position:absolute;left:-26px;top:7px;width:11px;height:11px;
+  border-radius:50%;background:#fff;border:3px solid var(--navy2)}
+.tl-item.g:before{border-color:var(--gold)}
+.tl-time{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.5px}
+.tl-title{font-size:16px;font-weight:700;margin:2px 0 4px}
+.tl-desc{font-size:14px;color:var(--muted)}
+
+/* 课表高亮 */
+.tt-card{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow);
+  border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.tt-img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.tt-hl{background:linear-gradient(135deg,#fff8e6,#fffdf7);border:1px solid rgba(201,162,39,.4);
+  border-radius:12px;padding:18px 20px}
+.tt-hl h4{color:#8a6d0b;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.tt-hl p{color:#6b5a20;font-size:14px;margin-top:7px}
+.sport-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.sport-badge{background:var(--navy);color:#fff;font-size:13px;font-weight:600;
+  padding:6px 13px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.sport-badge b{color:var(--gold2)}
+
+/* 科目标签 */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:#eef2f8;color:var(--navy);font-size:13.5px;font-weight:600;
+  padding:7px 14px;border-radius:9px;border:1px solid #dbe3ee}
+.chip.pro{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-color:transparent}
+.chip.exam{background:linear-gradient(135deg,#fff3d4,#ffe9b0);color:#7a5f06;border-color:rgba(201,162,39,.45)}
+.chip small{opacity:.75;font-weight:400;margin-left:4px}
+
+/* 图片画廊 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}}
+.shot{position:relative;border-radius:12px;overflow:hidden;background:#0d1b2e;
+  box-shadow:var(--shadow);aspect-ratio:4/3;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.shot:hover img{transform:scale(1.05)}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:13px;font-weight:500}
+.shot .badge{position:absolute;top:10px;left:10px;background:rgba(201,162,39,.92);color:#1a1400;
+  font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:6px}
+
+/* 助学金 */
+.aid{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);
+  padding:32px;box-shadow:0 12px 34px rgba(15,45,82,.22)}
+.aid h3{font-size:21px;font-weight:800;margin-bottom:6px;color:#fff}
+.aid .sub{color:#a9c0dc;font-size:14px;margin-bottom:22px}
+.aid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.aid-grid{grid-template-columns:repeat(2,1fr)}}
+.aid-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:17px;text-align:center}
+.aid-item .n{font-size:26px;font-weight:800;color:var(--gold2);line-height:1.2}
+.aid-item .l{font-size:12.5px;color:#b9cde5;margin-top:5px}
+.aid-note{margin-top:20px;background:rgba(255,255,255,.07);border-left:3px solid var(--gold);
+  padding:13px 17px;border-radius:8px;font-size:13.5px;color:#c8d8ec}
+
+/* 成绩表 */
+.score-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;
+  background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.score-tbl th{background:var(--navy);color:#fff;padding:12px 14px;font-weight:600;
+  text-align:center;font-size:13.5px;white-space:nowrap}
+.score-tbl td{padding:11px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.score-tbl tr:last-child td{border-bottom:none}
+.score-tbl .sub{text-align:left;font-weight:600}
+.score-tbl .avg{background:#fffaf0;font-weight:700}
+.bar{height:7px;background:#edf1f7;border-radius:4px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--navy2),var(--gold))}
+.good{color:var(--ok);font-weight:700}
+.mid{color:var(--warn);font-weight:700}
+.low{color:#c0392b;font-weight:700}
+
+/* 荣誉榜 */
+.honor{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:13px}
+.h-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;position:relative;
+  overflow:hidden;transition:.22s}
+.h-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,45,82,.13)}
+.h-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.h-rank{width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:15px;background:#f0f3f9;color:var(--navy)}
+.h-card.top .h-rank{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2a2100;
+  box-shadow:0 3px 10px rgba(201,162,39,.4)}
+.h-name{font-size:16px;font-weight:700;line-height:1.35}
+.h-sub{font-size:12.5px;color:var(--muted)}
+.h-score{margin-left:auto;font-size:19px;font-weight:800;color:var(--navy)}
+.h-score small{font-size:11.5px;color:var(--muted);font-weight:500;display:block;text-align:right}
+
+.subj-honor{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px;box-shadow:var(--shadow)}
+.sh-head{display:flex;align-items:center;gap:11px;margin-bottom:16px;
+  padding-bottom:13px;border-bottom:2px solid var(--line)}
+.sh-head .n{width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.sh-head h4{font-size:16.5px;font-weight:800}
+.sh-head .m{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:linear-gradient(135deg,#fff8e6,#ffeec2);border:1px solid rgba(201,162,39,.42);
+  color:#7a5f06;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px}
+.tag b{color:#b8860b;font-size:14.5px;margin-left:3px}
+
+/* 时间点 */
+.mile{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.mile{grid-template-columns:1fr}}
+.mile-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy2);
+  border-radius:12px;padding:19px 21px;box-shadow:var(--shadow)}
+.mile-item.now{border-left-color:var(--gold);background:linear-gradient(135deg,#fffdf7,#fffaf0)}
+.mile-item .w{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.6px}
+.mile-item h4{font-size:16px;font-weight:800;margin:5px 0 6px}
+.mile-item p{font-size:13.5px;color:var(--muted)}
+.mile-item .flag{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;
+  background:var(--gold);color:#2a2100;padding:3px 10px;border-radius:12px}
+
+/* 图片说明块 */
+.img-note{background:#fff;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);
+  border:1px solid var(--line);margin-top:18px}
+.img-note h4{font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px}
+.img-note p{font-size:14px;color:var(--muted)}
+
+/* 结尾 */
+.ending{background:var(--navy);color:#fff;text-align:center;padding:80px 24px}
+.ending h2{font-size:30px;font-weight:800;margin-bottom:12px}
+.ending p{color:#a9bcd4;font-size:15px;max-width:620px;margin:0 auto 26px}
+.ending .tutor{font-size:17px;color:var(--gold2);font-weight:700}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;background:rgba(8,14,24,.94);z-index:999;display:none;
+  align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:94vw;max-height:88vh;border-radius:10px;object-fit:contain}
+.lightbox .x{position:absolute;top:24px;right:28px;color:#fff;font-size:34px;cursor:pointer;
+  opacity:.8;line-height:1}
+.lightbox .cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#c8d6e8;font-size:14px}
+
+
+/* ============ 课表图表 ============ */
+.tt-wrap{background:#fff;border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow);
+  border:1px solid var(--line);overflow-x:auto}
+.tt-grid{width:100%;border-collapse:collapse;border-spacing:0;font-size:13px;min-width:1080px;table-layout:fixed}
+.tt-grid th,.tt-grid td{border:1px solid #d5dce8;padding:0;vertical-align:middle}
+.tt-grid thead th{background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;
+  padding:11px 6px;text-align:center;white-space:nowrap}
+.tt-grid .slot{background:#eef2f8;color:var(--navy);font-weight:700;text-align:center;
+  padding:9px 4px;white-space:nowrap;font-size:12.5px;width:64px}
+.tt-cell{padding:10px 6px;text-align:center;height:80px;transition:.2s;vertical-align:middle}
+.tt-cell:hover{background:#f7f9fd}
+.tt-c{font-weight:700;font-size:13.5px;color:var(--navy);line-height:1.3}
+.tt-t{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tt-p{font-size:11px;color:#8896ab;margin-top:1px}
+.tt-w{font-size:10.5px;color:var(--gold);font-weight:700;margin-top:2px}
+.tt-cell.sport{background:linear-gradient(135deg,#fff8e6,#fffdf7)}
+.tt-cell.sport .tt-c{color:#8a6d0b}
+.tt-cell.exam{background:linear-gradient(135deg,#eef4ff,#f7faff)}
+.tt-cell.exam .tt-c{color:#1b4670}
+.tt-cell.pro{background:linear-gradient(135deg,#f0f6f2,#f8fbf9)}
+.tt-cell.empty{background:#fafbfd}
+
+.tt-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;padding-top:14px;
+  border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.tt-legend i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;
+  vertical-align:-2px;border:1px solid #d5dce8}
+
+/* ============ 荣誉硕果 ============ */
+.award-cat{margin-bottom:22px}
+.award-cat-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.award-cat-h .ic{font-size:22px}
+.award-cat-h h4{font-size:16.5px;font-weight:800;color:var(--navy)}
+.award-cat-h .cnt{font-size:12px;color:var(--muted);background:#eef2f8;padding:2px 9px;border-radius:11px}
+.award-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(max-width:860px){.award-list{grid-template-columns:1fr}}
+.award-item{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:14px 16px;box-shadow:var(--shadow);border-left:3px solid var(--gold)}
+.award-item .ic{font-size:24px;flex:none;line-height:1.2}
+.award-item .nm{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:3px}
+.award-item .aw{font-size:13px;color:var(--muted);line-height:1.55}
+.award-item .dt{font-size:11.5px;color:var(--gold);font-weight:700;margin-top:4px;display:block}
+
+/* ============ 相册（自动轮播） ============ */
+.album{position:relative;background:#0d1b2e;border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);aspect-ratio:16/9}
+.album-track{position:absolute;inset:0}
+.album-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.album-slide.on{opacity:1}
+.album-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#0d1b2e}
+.album-slide.wide img{object-fit:cover}
+.album-slide video{width:100%;height:100%;object-fit:contain;display:block;background:#0d1b2e}
+.album-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;z-index:3;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;
+  display:flex;align-items:flex-end;gap:14px}
+.album-cap .t{font-size:15px;font-weight:700}
+.album-cap .s{font-size:12.5px;color:#b9c9de;margin-top:2px}
+.album-cap .idx{margin-left:auto;font-size:12.5px;color:#9fb2ca;white-space:nowrap}
+.album-dots{position:absolute;right:16px;top:14px;z-index:4;display:flex;gap:6px}
+.album-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.42);
+  cursor:pointer;transition:.25s}
+.album-dots i.on{background:var(--gold);width:20px;border-radius:4px}
+.album-badge{position:absolute;left:16px;top:14px;z-index:4;background:rgba(201,162,39,.94);
+  color:#1a1400;font-size:12px;font-weight:800;padding:5px 12px;border-radius:7px}
+.album-wrap{position:relative}
+
+/* 表扬名单 */
+.praise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:900px){.praise-grid{grid-template-columns:1fr}}
+.praise-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:20px 22px;box-shadow:var(--shadow)}
+.praise-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;
+  border-bottom:2px solid var(--line);margin-bottom:14px}
+.praise-head .n{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.praise-head h4{font-size:16.5px;font-weight:800;color:var(--navy)}
+.praise-head .t{font-size:12.5px;color:var(--muted);margin-left:auto}
+.praise-group{margin-bottom:12px}
+.praise-group:last-child{margin-bottom:0}
+.praise-label{font-size:12.5px;font-weight:700;color:var(--gold);margin-bottom:7px;
+  display:flex;align-items:center;gap:6px}
+.praise-label:before{content:'';width:3px;height:13px;background:var(--gold);border-radius:2px}
+.praise-names{display:flex;flex-wrap:wrap;gap:8px}
+.pn{background:linear-gradient(135deg,#fff8e6,#ffeec2);border:1px solid rgba(201,162,39,.42);
+  color:#7a5f06;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:8px}
+
+
+/* ============ 数据可视化图表 ============ */
+.chart-box{background:#fff;border-radius:var(--r);padding:24px 26px;box-shadow:var(--shadow);
+  border:1px solid var(--line)}
+.chart-title{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.chart-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+.bars{display:flex;flex-direction:column;gap:15px}
+.bar-row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.bar-name{font-size:13.5px;font-weight:700;color:var(--navy);text-align:right;line-height:1.3}
+.bar-track{position:relative;height:34px}
+.bar-bg{position:absolute;left:0;top:0;bottom:0;right:0;background:#f0f3f8;border-radius:7px}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;
+  background:linear-gradient(90deg,var(--navy2),#2f6fa8)}
+.bar-fill.max{background:linear-gradient(90deg,#c9a227,#e8c95a)}
+.bar-val{position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+/* 最高分：置于条形右端外侧，避免被遮挡 */
+.bar-maxlabel{position:absolute;top:50%;transform:translateY(-50%);
+  font-size:12.5px;font-weight:800;color:#8a6d0b;white-space:nowrap;z-index:3;
+  background:#fffdf5;border:1px solid rgba(201,162,39,.5);border-radius:6px;padding:1px 8px}
+.chart-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:14px;
+  border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.chart-legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:7px;
+  vertical-align:-1px}
+/* 作息时间轴 */
+.sched{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+@media(max-width:860px){.sched{grid-template-columns:1fr}}
+.sched-item{display:grid;grid-template-columns:96px 76px 1fr;gap:12px;align-items:baseline;
+  padding:9px 0;border-bottom:1px dashed #e8edf5;position:relative}
+.sched-item:last-child{border-bottom:none}
+.sched-time{font-size:13px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.sched-label{font-size:13.5px;font-weight:700;color:var(--gold)}
+.sched-label.rest{color:var(--navy2)}
+.sched-desc{font-size:12.5px;color:var(--muted)}
+
+
+/* ============ 总分图表 + 考试分析 ============ */
+.total-chart{margin-top:26px;padding-top:24px;border-top:1px dashed var(--line)}
+.total-chart h4{font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.total-chart .tsub{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.tc-row{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;margin-bottom:16px}
+.tc-row:last-child{margin-bottom:0}
+.tc-name{font-size:14px;font-weight:800;color:var(--navy);line-height:1.35}
+.tc-name span{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px}
+.tc-track{position:relative;height:38px}
+.tc-bg{position:absolute;inset:0;background:#f0f3f8;border-radius:8px;
+  background-image:repeating-linear-gradient(90deg,transparent,transparent 19.6%,#e2e8f1 19.6%,#e2e8f1 20%)}
+.tc-fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;
+  background:linear-gradient(90deg,var(--navy2),#2f6fa8)}
+.tc-fill.gold{background:linear-gradient(90deg,#c9a227,#e8c95a)}
+.tc-fill.maxband{background:linear-gradient(90deg,#c9a227,#e8c95a);opacity:.55;z-index:1}
+.tc-fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;z-index:2;
+  background:linear-gradient(90deg,var(--navy2),#2f6fa8)}
+.tc-val{position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:14.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.tc-fill.gold .tc-val{color:#3d2f00;text-shadow:none}
+.tc-max{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:800;
+  color:#8a6d0b;white-space:nowrap;z-index:3;background:#fffdf5;
+  border:1px solid rgba(201,162,39,.5);border-radius:6px;padding:1px 8px}
+.tc-full{position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+/* 考试分析 */
+.analyze-summary{background:linear-gradient(135deg,#f7f9fc,#eef3f9);border:1px solid var(--line);
+  border-left:4px solid var(--navy2);border-radius:12px;padding:20px 24px;margin-bottom:20px}
+.analyze-summary h4{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:9px}
+.analyze-summary p{font-size:14.5px;color:var(--muted);line-height:1.9}
+.an-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+@media(max-width:900px){.an-grid{grid-template-columns:1fr}}
+.an-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+  box-shadow:var(--shadow);position:relative}
+.an-item .ic{font-size:22px;margin-bottom:8px;display:block}
+.an-item h5{font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.an-item p{font-size:13.5px;color:var(--muted);line-height:1.8}
+.an-item.good{border-top:3px solid var(--ok)}
+.an-item.pro{border-top:3px solid var(--navy2)}
+.an-item.warn{border-top:3px solid #c0392b}
+.an-item.info{border-top:3px solid var(--gold)}
+
+
+/* ============ 升学就业参考 ============ */
+.career-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:900px){.career-grid{grid-template-columns:1fr}}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.post-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.post-grid{grid-template-columns:1fr}}
+.post{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 16px;
+  box-shadow:var(--shadow);border-top:3px solid var(--navy2)}
+.post .ic{font-size:21px;margin-bottom:6px;display:block}
+.post h6{font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:5px}
+.post p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.cert{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 18px;
+  box-shadow:var(--shadow);display:flex;gap:13px;align-items:flex-start;border-left:3px solid var(--gold)}
+.cert .ic{font-size:22px;flex:none}
+.cert h6{font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.cert .is{font-size:12px;color:var(--gold);font-weight:700;margin-bottom:5px}
+.cert .nt{font-size:12.5px;color:var(--muted);line-height:1.6}
+.cert-list{display:grid;gap:11px}
+.zsb-tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;
+  border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.zsb-tbl th{background:var(--navy);color:#fff;padding:10px 12px;font-weight:600;font-size:13px;text-align:left}
+.zsb-tbl td{padding:9px 12px;border-bottom:1px solid var(--line)}
+.zsb-tbl tr:last-child td{border-bottom:none}
+.zsb-tbl .nm{font-weight:700;color:var(--navy)}
+.zsb-tbl .pl{color:var(--navy2);font-weight:700;white-space:nowrap}
+.zsb-tbl .nt{color:var(--muted);font-size:12.5px}
+.zsb-tbl a{color:var(--navy2);text-decoration:none;font-weight:600}
+.zsb-tbl a:hover{text-decoration:underline}
+.zsb-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;
+  background:#eef2f8;color:var(--navy);margin-left:7px;vertical-align:1px}
+.zsb-tag.pv{background:#fff3d4;color:#7a5f06}
+.zsb-tag.pr{background:#e8f3ec;color:#1c5c3a}
+.cond{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+@media(max-width:860px){.cond{grid-template-columns:1fr}}
+.cond-item{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 18px;
+  box-shadow:var(--shadow);border-left:3px solid var(--navy)}
+.cond-item .ic{font-size:20px;display:block;margin-bottom:6px}
+.cond-item h6{font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.cond-item p{font-size:13px;color:var(--muted);line-height:1.7}
+.tl-row{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:11px 0;
+  border-bottom:1px dashed #e8edf5}
+.tl-row:last-child{border-bottom:none}
+.tl-row .dt{font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.5}
+.tl-row .tt{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.tl-row .ds{font-size:12.5px;color:var(--muted)}
+.minor{background:linear-gradient(135deg,#f7f9fc,#eef3f9);border:1px solid var(--line);
+  border-left:4px solid var(--navy2);border-radius:12px;padding:18px 22px}
+.minor h6{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:9px}
+.minor p{font-size:13.5px;color:var(--muted);line-height:1.9}
+.minor b{color:var(--navy)}
+.link-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.link-list a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  color:var(--navy2);background:#eef2f8;border:1px solid #dbe3ee;padding:6px 12px;
+  border-radius:8px;text-decoration:none;transition:.2s}
+.link-list a:hover{background:var(--navy);color:#fff;border-color:transparent}
+
+
+/* 入团同学名单 */
+.league-names{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding:15px 18px;
+  border-radius:12px;background:linear-gradient(135deg,#fff8e6,#fffaf0);
+  border:1px solid rgba(201,162,39,.45)}
+.league-tag{font-size:14.5px;font-weight:800;color:#7a5f06;background:#fff;
+  border:1px solid rgba(201,162,39,.55);padding:7px 18px;border-radius:9px;
+  box-shadow:0 2px 6px rgba(201,162,39,.16)}
+
+/* 响应式 */
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:32px}
+  .hero{min-height:auto;padding-top:110px}
+  section{padding:56px 16px}
+  .sec-title{font-size:25px}
+  .nav-links{gap:0}
+  .nav-links a{font-size:12.5px;padding:7px 11px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">家长会<span>跨境电商25501</span></div>
+    <div class="nav-links">
+      <a href="#s1" class="active">欢迎回家</a>
+      <a href="#s2">校园生活</a>
+      <a href="#s3">学业规划</a>
+      <a href="#s4">成绩表现</a>
+      <a href="#s5">升学就业</a>
+      <a href="#s6">结语</a>
+    </div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</nav>
+
+<!-- ================= 1 欢迎 ================= -->
+<section id="s1" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">◆ 上海浦东职业技术学院 · 龙居路校区</div>
+      <h1>欢迎各位家长<em>走进孩子的成长现场</em></h1>
+      <p class="hero-sub">
+        非常感谢您在百忙之中来到跨境电商25501班的家长会。今天，我们想和您聊的不只是成绩，
+        更是孩子在这所学校里真实的生活、真实的成长，以及他们接下来要走的一段路。
+      </p>
+      <div class="hero-meta">
+        <span>📅 2026年12月</span>
+        <span>🏫 跨境电商25501班</span>
+        <span>👨‍🏫 班主任：程晓彤</span>
+        <span>⏱ 预计时长 30–40 分钟</span>
+      </div>
+      <div class="hero-notice">
+        <h3>📌 会前温馨提示</h3>
+        <p><b>01</b><span>本次家长会预计持续 <b style="color:#e8c95a">30–40 分钟</b>，为保证环节连贯，请在会议期间将手机调至静音。</span></p>
+        <p><b>02</b><span>会议中如有任何疑问，敬请先记录，会后与老师一对一私下交流，我们会耐心为您解答。</span></p>
+      </div>
+    </div>
+    <div class="video-box">
+      <video id="lifeVideo" src="assets/life.mp4?v=3" autoplay muted loop playsinline preload="auto"></video>
+      <div class="video-cap"><span class="live-dot"></span>学生校园日常实拍 · 自动循环播放</div>
+    </div>
+  </div>
+  <div class="scroll-hint">向下浏览<i></i></div>
+</section>
+
+<!-- ================= 2 校园生活 ================= -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">PART 02</span>
+      <h2 class="sec-title">学生的校园生活</h2>
+      <p class="sec-desc">孩子的每一天是怎么度过的？从作息、课程到实训与活动，我们把这一学期的真实校园还原给您看。</p>
+    </div>
+
+    <!-- 作息时间 -->
+    <div class="chart-box" style="margin-bottom:26px">
+      <h3 class="chart-title">📅 新学期作息时间表（龙居路校区）</h3>
+      <p class="chart-sub">2026学年第一学期 · 本学期作息与以往不同，节奏更紧凑、晨间安排更丰富，请家长知悉</p>
+      <div class="sched" id="schedBox"></div>
+      <div style="margin-top:18px;padding:16px 20px;border-radius:12px;
+                  background:linear-gradient(135deg,#fff8e6,#fffaf0);border:1px solid rgba(201,162,39,.4)">
+        <div style="font-size:15px;font-weight:800;color:#8a6d0b;margin-bottom:6px">📌 重要安排：1 月 7 日、1 月 8 日停课期末考试</div>
+        <p style="font-size:13.5px;color:#6b5a20;line-height:1.8">
+          本学期 <b>1月7日（周四）、1月8日（周五）停课进行期末考试</b>，请家长提前为孩子安排好考试当天的接送与饮食，
+          并提醒孩子注意休息、携带好考试文具。考试期间学生按学校统一安排作息。</p>
+        <div style="margin-top:13px;padding-top:12px;border-top:1px dashed rgba(201,162,39,.5)">
+          <p style="font-size:13.5px;color:#6b5a20;line-height:1.85">
+            <b>⚠️ 请家长务必重视：</b><br>
+            ① <b>期末考试必须参加</b>，缺席将影响期末总评；<br>
+            ② 若本学期出现<b>三门及以上科目不及格</b>，教务处将下发<b>学业警告书</b>；<br>
+            ③ 若<b>整个学年</b>有三门及以上科目不及格，则<b>需要留级</b>；<br>
+            ④ 如有意外情况确实无法参加考试，请<b>务必提前申请缓考</b>。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 课表 + 阳光体育 -->
+    <div class="tt-wrap" style="margin-bottom:22px">
+      <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:2px">📋 跨境电商25501 班级课表</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px">2026–2027学年第一学期 · 图表版</p>
+      <div id="ttChart"></div>
+      <div class="tt-legend">
+        <span><i style="background:#eef4ff"></i>考试科目</span>
+        <span><i style="background:#f0f6f2"></i>专业课</span>
+        <span><i style="background:#fff8e6"></i>体育</span>
+        <span><i style="background:#fafbfd"></i>空堂 / 班会</span>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:26px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="tt-hl">
+          <h4>☀️ 阳光体育：每周两小时</h4>
+          <p>本学期课表中，<b>体育与健康</b>与<b>体育活动</b>共计安排两节正课，加上每日<b>大课间 30 分钟</b>与<b>早操</b>，
+             每周体育锻炼总时长约 <b>2 小时</b>。孩子们在跑跳中强健体魄，也在团队协作中学会拼搏。</p>
+          <div class="sport-badges">
+            <span class="sport-badge">周三 下午2 <b>体育与健康</b></span>
+            <span class="sport-badge">周四 下午3 <b>体育活动</b></span>
+            <span class="sport-badge">每日 <b>大课间 30min</b></span>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:12px">📚 课程结构</h4>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:9px"><b>本学期考试科目</b></p>
+          <div class="chips" style="margin-bottom:16px">
+            <span class="chip exam">语文</span><span class="chip exam">数学</span><span class="chip exam">英语</span>
+            <span class="chip exam">跨境电商英语</span><span class="chip exam">哲学与人生</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:9px"><b>专业课（核心职业技能课）</b></p>
+          <div class="chips">
+            <span class="chip pro">视觉营销设计</span>
+            <span class="chip pro">跨境电商英语<small>专业核心课</small></span>
+            <span class="chip pro">短视频运营实务</span>
+            <span class="chip pro">信息技术</span>
+            <span class="chip pro">258级公共任意选修课</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:12px">☀️ 一周节奏概览</h4>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.9">
+          每周 <b>8 节正课</b>，另设<b>早操、两次眼保健操、每日大课间 30 分钟</b>与晚自修；
+          周三、周四各安排一节体育课，配合每日大课间与早操，<b>每周体育锻炼约 2 小时</b>。<br><br>
+          信息技术为 <b>1-8 周</b>、表达与沟通为 <b>9-17 周</b>，其余课程贯穿全学期 17 周。
+        </p>
+      </div>
+    </div>
+
+    <!-- 校园活动 -->
+    <div class="grid g3" style="margin-bottom:26px">
+      <div class="card">
+        <div style="font-size:34px;margin-bottom:6px">🏆</div>
+        <h4 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px">参观世界技能大赛</h4>
+        <p style="font-size:14px;color:var(--muted)">9月24日，全校师生走进世界技能大赛赛场。
+           孩子们近距离观摩世界顶尖技能高手的竞技，切身体验"技能成就人生、技能改变命运"的真谛，
+           在榜样中找到自己的职业方向。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:34px;margin-bottom:6px">🦁</div>
+        <h4 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px">秋游 · 上海野生动物园</h4>
+        <p style="font-size:14px;color:var(--muted)">本学期秋游前往位于浦东新区宣桥镇的
+           <b style="color:var(--navy)">上海野生动物园</b>。
+           同学们走进大自然，观察生命、亲近生态，也在集体活动中学会协作与守序。</p>
+      </div>
+      <div class="card">
+        <div style="font-size:34px;margin-bottom:6px">🛠️</div>
+        <h4 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px">实训周 · 岗位练兵</h4>
+        <p style="font-size:14px;color:var(--muted)">本学期设置了专门的实训周，学生进入真实的工作场景，
+           在任务中检验所学技能。企业导师与专业课教师联手指导，让每一次练习都对接岗位的真实要求。</p>
+      </div>
+    </div>
+
+    <!-- 风采展示 -->
+    <div class="card" style="margin-bottom:26px">
+      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+        <div style="flex:1;min-width:280px">
+          <h3 style="font-size:20px;font-weight:800;color:var(--navy);margin-bottom:6px">✨ 班级风采展示</h3>
+          <p style="color:var(--muted);font-size:14px">11月30日 – 12月4日 · 实训周成果展</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#fff8e6,#fffaf0);border:1px solid rgba(201,162,39,.4);
+             border-radius:12px;padding:14px 18px;max-width:520px">
+          <p style="font-size:13.5px;color:#6b5a20;line-height:1.7">
+            <b style="color:#8a6d0b">双师制教学</b> —— <b>企业老师 + 专业课老师</b>共同授课，
+            把企业的<b>真实案例</b>带进课堂。学生<b>模拟真实工作场景</b>，
+            在解决问题的过程中<b>对接企业的实际需求</b>，学完即能用，上手即战。
+          </p>
+        </div>
+      </div>
+      <div class="grid g2" style="gap:18px">
+        <div class="album-wrap">
+          <div class="album" id="albumHonor">
+            <div class="album-track" id="trackHonor"></div>
+            <span class="album-badge">🏆 荣誉时刻</span>
+            <div class="album-dots" id="dotsHonor"></div>
+            <div class="album-cap">
+              <div><div class="t" id="capHonorT">岗位技能大比武 · 荣誉时刻</div>
+                <div class="s" id="capHonorS">实训周成果汇报现场</div></div>
+              <div class="idx" id="idxHonor"></div>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:9px;text-align:center">
+            ✦ 荣誉时刻 · 自动轮播（点击右侧圆点可切换）</p>
+        </div>
+        <div class="album-wrap">
+          <div class="album" id="albumPractice">
+            <div class="album-track" id="trackPractice"></div>
+            <span class="album-badge">🛠️ 实训成果</span>
+            <div class="album-dots" id="dotsPractice"></div>
+            <div class="album-cap">
+              <div><div class="t" id="capPracticeT">实训成果 · 真实工作场景</div>
+                <div class="s" id="capPracticeS">模拟企业真实任务</div></div>
+              <div class="idx" id="idxPractice"></div>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:9px;text-align:center">
+            ✦ 实训成果 · 自动轮播（现场实拍视频与照片）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 班级个人荣誉硕果 -->
+    <div class="card" style="margin-bottom:26px">
+      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+        <div style="flex:1;min-width:280px">
+          <h3 style="font-size:20px;font-weight:800;color:var(--navy);margin-bottom:6px">🏆 本学期班级荣誉硕果</h3>
+          <p style="color:var(--muted);font-size:14px">2026年9月 — 12月 · 跨境电商25501班个人获奖记录</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#fff8e6,#fffaf0);border:1px solid rgba(201,162,39,.4);
+             border-radius:12px;padding:14px 18px;max-width:480px">
+          <p style="font-size:13.5px;color:#6b5a20;line-height:1.7">
+            从校运会到全国赛场，从学科竞赛到文明风采 —— <b style="color:#8a6d0b">每一份奖状背后，
+            都是同学们在课堂、在实训场、在赛场上一次次打磨与突破。</b>
+            让我们一起为这些了不起的努力喝彩。
+          </p>
+        </div>
+      </div>
+      <div id="awardArea"></div>
+    </div>
+
+    <!-- 助学金 -->
+    <div class="aid">
+      <h3>🎓 国家助学金发放说明</h3>
+      <p class="sub">学校严格落实国家教育资助政策，确保每一位符合条件的家庭学生都能安心求学。</p>
+      <div class="aid-grid">
+        <div class="aid-item"><div class="n">10 个月</div><div class="l">每学年发放月数</div></div>
+        <div class="aid-item"><div class="n">130 元</div><div class="l">普通家庭学生 / 每月</div></div>
+        <div class="aid-item"><div class="n">230 元</div><div class="l">符合免费教育政策 / 每月</div></div>
+        <div class="aid-item"><div class="n">3 年</div><div class="l">共发放时长（三年一贯制）</div></div>
+      </div>
+      <div class="aid-note">
+        💡 资助按学期核定、分批发放，具体金额以学校最终核定结果为准。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 学业规划 ================= -->
+<section id="s3" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">PART 03</span>
+      <h2 class="sec-title">学生的学业板块</h2>
+      <p class="sec-desc">三年制学业路径与各类考证节点，提前规划、稳步推进。以下时间点请家长留意并提前安排。</p>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px">🎯 重要考试节点</h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:18px">
+        本学期与未来三年内的主要考证安排。所有考试内容，任课老师均会在考前给出重点与考点，范围为课堂学习内容与配套练习册。</p>
+      <div class="mile" id="examPlan"></div>
+    </div>
+
+    <div class="grid g2" style="align-items:start;margin-top:22px">
+      <div class="card">
+        <h4 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:10px">💡 家长可以这样配合</h4>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.95">
+          1. 关注班级群通知，考证报名的时间节点、材料要求都会提前发布；<br>
+          2. 为孩子的技能练习留出时间，课余可陪同练习普通话表达；<br>
+          3. 若孩子某知识点未吃透，鼓励孩子<b>自己及时去找任课老师答疑</b>；<br>
+          4. 实训周与考证密集期，请多鼓励、少施压，孩子的状态比进度更重要。
+        </p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--gold)">
+        <h4 style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:10px">🗓️ 关于期末考试</h4>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.95">
+          <b style="color:var(--navy)">1月7日（周四）、1月8日（周五）停课期末考试</b>。<br>
+          请提前为孩子安排好考试当天的接送与饮食，提醒带齐考试文具、保证休息；
+          考试期间学生按学校统一安排作息，有任何情况请与班主任联系。
+        </p>
+        <div style="margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)">
+          <p style="font-size:13px;color:var(--muted);line-height:1.9">
+            <b style="color:#c0392b">期末考试必须参加</b>，否则会影响期末总评。若本学期出现
+            <b>三门及以上科目不及格</b>，教务处会下发<b>学业警告书</b>；若<b>整个学年</b>有三门及以上科目不及格，
+            则<b>需要留级</b>。如有意外情况确实不能来考试，请<b>提前申请缓考</b>。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 成绩表现 ================= -->
+<!-- ================= 4 成绩表现 ================= -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">PART 04</span>
+      <h2 class="sec-title">任课教师表扬名单</h2>
+      <p class="sec-desc">期中考试已结束。在此向每一位认真努力、积极参与的同学表示感谢 —— 以下为各科任课教师提名的表扬同学。</p>
+    </div>
+
+    <div id="praiseArea"></div>
+
+    <div class="chart-box" style="margin-top:24px">
+      <h3 class="chart-title">📊 期中考试 · 各科成绩可视化</h3>
+      <p class="chart-sub">全体参考人数 39 人 · 仅呈现班级整体水平，不涉及个人</p>
+      <div class="bars" id="chartAvg"></div>
+      <div class="chart-legend">
+        <span><i style="background:linear-gradient(90deg,#1b4670,#2f6fa8)"></i>班级平均分</span>
+        <span><i style="background:linear-gradient(90deg,#c9a227,#e8c95a)"></i>班级最高分</span>
+        <span>满分 100 分</span>
+      </div>
+
+      <div class="total-chart">
+        <h4>📐 三门总分与五门总分</h4>
+        <div class="tsub">三门＝语文·数学·英语（满分 300）　｜　五门＝再加哲学与人生·跨境电商英语（满分 500）</div>
+        <div id="totalChart"></div>
+        <div class="chart-legend" style="margin-top:16px">
+          <span><i style="background:linear-gradient(90deg,#1b4670,#2f6fa8)"></i>班级平均分</span>
+          <span><i style="background:linear-gradient(90deg,#c9a227,#e8c95a)"></i>班级最高分</span>
+          <span>条形长度按满分比例</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box" style="margin-top:24px">
+      <h3 class="chart-title">🔍 考试情况分析</h3>
+      <p class="chart-sub">基于本次期中考试的整体表现 · 仅班级层面，不涉及个人</p>
+      <div id="analyzeArea"></div>
+    </div>
+
+    <div class="card" style="margin-top:24px;border-left:4px solid var(--navy2)">
+      <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:12px">📌 考前集中培训</h3>
+      <p style="font-size:14px;color:var(--muted);line-height:1.9">
+        <b style="color:var(--navy)">考试前，任课老师都会为学生进行集中培训</b>，
+        带领大家系统梳理一遍考试范围与重点内容。<br><br>
+        本学期的<b style="color:var(--navy)">上海市信息技术考试</b>，信息技术任课老师会在考前为全班做集中培训，
+        把重点与考点讲清楚、带大家过一遍练习册。请家长提醒孩子：
+        培训时认真听、笔记记下来，复习方向就是明确的。
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:24px;border-left:4px solid var(--gold)">
+      <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px">💬 班主任寄语</h3>
+      <p style="font-size:14.5px;color:var(--muted);line-height:1.95">
+        亲爱的家长朋友们：本学期同学们在课堂上留下了很多认真投入的身影 —— 有主动发言的积极举手，
+        有工整漂亮的课堂笔记，有课后主动请教的求知身影。老师们都看在眼里，也都想把这份认可及时告诉大家。<br>
+        <b style="color:var(--navy)">所有考试内容，任课老师都在考前给过重点和考点</b>，范围就是课堂上学习过的内容和配套练习册，
+        同学们只要认真跟着课堂走、把练习册做扎实，基础就能打得牢。<br>
+        如果孩子在某个知识点上还有没吃透的地方，<b style="color:var(--navy)">请鼓励孩子自己及时去找任课老师答疑</b> ——
+        老师就在身边，问一句就能解决一道题，这个习惯比分数更重要。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 升学就业参考 ================= -->
+<section id="s5" style="background:#eef1f6">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">PART 05</span>
+      <h2 class="sec-title">未来的升学 / 就业参考</h2>
+      <p class="sec-desc">五年制读完，可以走向哪里？以下是依据《跨境电子商务专业人才培养方案（2026级）》与上海市 2026 年专升本招生政策整理的信息，供家长参考。</p>
+    </div>
+
+    <!-- 专业定位 -->
+    <div class="card" style="margin-bottom:22px">
+      <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px">🎯 专业定位</h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:18px" id="majorSub"></p>
+      <div class="minor" style="margin-bottom:18px">
+        <h6>这个专业培养的是什么样的孩子？</h6>
+        <p id="majorDesc"></p>
+      </div>
+      <h4 style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:12px">🚩 六个主要就业岗位</h4>
+      <div class="post-grid" id="postGrid"></div>
+    </div>
+
+    <!-- 未来要考的证书 -->
+    <div class="card" style="margin-bottom:22px">
+      <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px">📜 未来学生要考的证书</h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:18px">
+        依据培养方案，每名学生最多可转换三个职业技能等级证书，且需对应明确的课程与学分。以下四门证书与本专业课程直接打通 ——
+        <b style="color:var(--navy)">取得证书后可免考对应课程的期末考试</b>，是投入产出比最高的选择。</p>
+      <div class="cert-list" id="certList"></div>
+      <div class="minor" style="margin-top:18px">
+        <h6>🏅 技能大赛同样可以折算学分</h6>
+        <p>参加下列赛事并获奖，可按学院相关规定申请专业基础课程 / 专业核心课程（4 学分）转换：</p>
+        <div class="chips" style="margin-top:10px" id="contestChips"></div>
+      </div>
+    </div>
+
+    <!-- 上海专升本 -->
+    <div class="card" style="margin-bottom:22px">
+      <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px">🎓 上海专升本 · 参考信息</h3>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:8px">
+        2026 年上海共有 <b>22 所</b>院校招收专升本新生，共计 <b>10,794 人</b>（应届生 7,983 人、高本贯通 1,311 人、退役士兵 1,500 人）。
+        下面按公办、民办两类列出，招生计划为 2026 年数据，供家长了解趋势。</p>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:18px">
+        ⚠️ 2026 级学生预计在 2028 年前后参加考试，届时政策与计划可能调整，请以当年上海市教委文件和各校招生章程为准。</p>
+
+      <div class="grid g2" style="gap:18px;align-items:start">
+        <div>
+          <h4 style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:10px">
+            🏛️ 公办院校 <span class="zsb-tag pv">名额少、竞争大</span></h4>
+          <table class="zsb-tbl">
+            <thead><tr><th>院校</th><th>2026 招生计划</th><th>备注</th></tr></thead>
+            <tbody id="zsbPublic"></tbody>
+          </table>
+        </div>
+        <div>
+          <h4 style="font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:10px">
+            🏫 民办院校 <span class="zsb-tag pr">名额多、选择宽</span></h4>
+          <table class="zsb-tbl">
+            <thead><tr><th>院校</th><th>2026 招生计划</th><th>备注 / 简章</th></tr></thead>
+            <tbody id="zsbPrivate"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="minor" style="margin-top:20px">
+        <h6>📎 官方招生简章与信息链接（点击直达）</h6>
+        <p>建议家长定期关注上海市教育委员会「2026年上海市普通高校专升本」专题页，各校招生章程均在该处发布，报考专业范围、招生计划以最新章程为准。</p>
+        <div class="link-list" id="zsbLinks"></div>
+      </div>
+    </div>
+
+    <!-- 报考条件 + 时间节点 -->
+    <div class="grid g2" style="gap:18px;align-items:start">
+      <div class="card">
+        <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:6px">📝 报考硬性条件</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px">这几点需要孩子从现在就有意识地准备。</p>
+        <div class="cond" id="condList" style="grid-template-columns:1fr"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:6px">🗓️ 关键时间节点（2026 年为例）</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px">每年时间基本固定，可提前一整年做规划。</p>
+        <div id="zsbTimeline"></div>
+        <div class="minor" style="margin-top:16px">
+          <h6>💡 给家长的建议</h6>
+          <p>英语四级与计算机一级这两项，是专升本的「硬门槛」。<b>从现在起就可以同步准备</b> ——
+             本校任课老师已在考前给过重点和考点，孩子只要跟着课堂走、把练习册做扎实，
+             这两张证书完全可以拿下。这也是为升学预留后路的最好方式。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 结语 ================= -->
+<section id="s6" class="ending">
+  <div class="wrap">
+    <h2>感谢您把孩子托付给学校</h2>
+    <p>
+      孩子的成长从来不是一场独角戏。学校负责点灯指路，家庭负责温暖护航，
+      愿我们携手同行，让他们在这里学有所成、技有所长，走好自己的路。
+    </p>
+    <div class="tutor">班主任：程晓彤　|　跨境电商25501班</div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="x" id="lbClose">&times;</span>
+  <img id="lbImg" src="" alt="">
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+/* ============ 导航高亮 + 进度条 ============ */
+const links = [...document.querySelectorAll('.nav-links a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const bar = document.getElementById('bar');
+function onScroll(){
+  const y = window.scrollY + 120;
+  let idx = 0;
+  secs.forEach((s,i)=>{ if(s && s.offsetTop <= y) idx = i; });
+  links.forEach((l,i)=> l.classList.toggle('active', i===idx));
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (h>0 ? (window.scrollY/h*100) : 0) + '%';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* 平滑滚动时修正固定导航偏移 */
+links.forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t) window.scrollTo({top: t.offsetTop - 62, behavior:'smooth'});
+  });
+});
+
+/* ============ 视频：保证自动循环播放 ============ */
+const v = document.getElementById('lifeVideo');
+v.muted = true;
+const tryPlay = () => { const p = v.play(); if(p && p.catch) p.catch(()=>{}); };
+v.addEventListener('loadeddata', tryPlay);
+v.addEventListener('canplay', tryPlay);
+tryPlay();
+/* 若因策略未自动播放，用户交互后立即补上 */
+document.addEventListener('click', ()=>{ tryPlay(); }, {once:true});
+document.addEventListener('touchstart', ()=>{ tryPlay(); }, {once:true});
+
+/* ============ 灯箱 ============ */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+document.querySelectorAll('.shot').forEach(s=>{
+  s.addEventListener('click', ()=>{
+    lbImg.src = s.querySelector('img').src;
+    lbCap.textContent = s.dataset.cap || '';
+    lb.classList.add('on');
+  });
+});
+lb.addEventListener('click', ()=> lb.classList.remove('on'));
+document.getElementById('lbClose').addEventListener('click', e=>{ e.stopPropagation(); lb.classList.remove('on'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+</script>
+<script src="assets/data.js?v=2"></script>
+<script src="assets/career.js?v=2"></script>
+<script src="assets/career_render.js?v=2"></script>
+<script src="assets/score_render.js?v=2"></script>
+</body>
+</html>
