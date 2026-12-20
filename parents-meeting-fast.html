@@ -1020,7 +1020,7 @@ const PRAISE = {
   "数学": {
     teacher: "李君慧",
     groups: [
-      { label: "数学表现优异", names: ["陈思远", "张雨萌", "陆雅婷", "顾莉瑛", "盛芯媛", "沈梓恒", "陆施晨"] }
+      { label: "数学表现优异", names: ["陈思远", "张雨萌", "陆雅婷", "顾莉瑛", "盛芯媛", "沈梓恒", "陆施晨", "曹靖瑶", "陈佳琪", "孟钰苏", "陈心宇", "秦佳怡"] }
     ]
   },
   "英语": {
@@ -1033,6 +1033,12 @@ const PRAISE = {
     teacher: "程晓彤",
     groups: [
       { label: "表现优异", names: ["张弦芝", "曹靖瑶", "陈佳琪", "张雨萌", "朱亦婷"] }
+    ]
+  },
+  "历史": {
+    teacher: "刘雨薇",
+    groups: [
+      { label: "课堂表现优异", names: ["曹靖瑶", "张弦芝", "黄心妍", "秦佳怡", "王金秋"] }
     ]
   },
   "沟通与交流": {
@@ -1493,7 +1499,7 @@ const ZSB_TIMELINE = [
       `<div class="album-slide${i === 0 ? ' on' : ''}">
          ${it.video
             ? `<video src="${it.src}" muted loop playsinline autoplay preload="metadata"></video>`
-            : `<img src="${it.src}" alt="${it.title || ''}" data-fit="pending">`}
+            : `<img src="${it.src}" alt="${it.title || ''}" data-fit="pending" loading="lazy" decoding="async">`}
        </div>`).join('');
 
     // 判定横图/竖图：横图铺满裁切，竖图完整显示
@@ -1660,7 +1666,7 @@ const ZSB_TIMELINE = [
 
   const prBox = document.getElementById('praiseArea');
   if (prBox && typeof PRAISE !== 'undefined') {
-    const order = ['语文','数学','英语','跨境电商英语','沟通与交流'];
+    const order = ['语文','数学','英语','跨境电商英语','历史','沟通与交流'];
     prBox.innerHTML = `<div class="praise-grid">` + order.map((subj, i) => {
       const p = PRAISE[subj];
       if (!p) return '';
