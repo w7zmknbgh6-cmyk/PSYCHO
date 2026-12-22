@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>默认效应与助推 · 行为经济学互动课件</title>
+<style>
+:root{
+  --steel:#37505f;
+  --steel-dark:#2a3f4c;
+  --sun:#f2b63d;
+  --sun-soft:#fbe8bf;
+  --cream:#f6f4ef;
+  --card:#ffffff;
+  --line:#e0dbd0;
+  --muted:#75808a;
+  --ink:#20242b;
+  --right:#2e7d32;
+  --right-bg:#e8f5e9;
+  --wrong:#c62828;
+  --wrong-bg:#fdecea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.75}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--sun);width:0;z-index:99;transition:width .15s}
+nav{position:sticky;top:0;z-index:50;background:var(--steel-dark);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav a{color:#dce6ec;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:12px}
+nav a:hover{background:var(--steel);color:var(--sun)}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 60px}
+header.hero{background:linear-gradient(135deg,var(--steel-dark),var(--steel));color:#fff;border-radius:20px;padding:34px 28px 26px;text-align:center;box-shadow:0 8px 24px rgba(42,63,76,.25)}
+header.hero h1{font-size:30px;letter-spacing:1px;margin-bottom:6px}
+header.hero .sub{color:var(--sun);font-size:15px;margin-bottom:4px}
+header.hero .meta{font-size:13px;color:#c8d4dc;margin-top:10px}
+.hero-svg{display:block;margin:14px auto 0;max-width:640px;width:100%}
+section{background:var(--card);border-radius:18px;padding:28px 26px;margin-top:26px;box-shadow:0 4px 14px rgba(55,80,95,.08)}
+h2{font-size:22px;color:var(--steel-dark);border-left:6px solid var(--sun);padding-left:12px;margin-bottom:16px}
+h3{font-size:17px;color:var(--steel);margin:18px 0 8px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 22px}
+li{margin:6px 0}
+.hl{background:var(--sun-soft);padding:0 5px;border-radius:4px;font-weight:bold}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--sun);color:#a97a12;border-radius:10px;padding:0 8px;margin-top:8px}
+.kv{background:#f2f6f8;border-left:5px solid var(--steel);border-radius:0 12px 12px 0;padding:14px 18px;margin:12px 0}
+.def{font-size:17px}
+.def b{color:var(--steel-dark)}
+.mnemonic{background:var(--steel-dark);color:#fff;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:15px}
+.mnemonic b{color:var(--sun)}
+table.cmp{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--steel);color:#fff}
+table.cmp tr:nth-child(even) td{background:#f7f9fa}
+table.plan{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.plan th,table.plan td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.plan th{background:var(--steel);color:#fff}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:#fdfcf9}
+.case b.t{color:var(--steel-dark)}
+.case .num{display:inline-block;background:var(--sun);color:#4a3500;font-weight:bold;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px}
+.game{border:2px dashed var(--sun);border-radius:16px;padding:20px;margin:14px 0;background:#fffdf6}
+.game h4{font-size:16px;color:var(--steel-dark);margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:15px;transition:transform .1s}
+.opt:hover{transform:translateY(-1px);border-color:var(--steel)}
+.opt.right{background:var(--right-bg);border-color:var(--right);color:var(--right);font-weight:bold}
+.opt.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}
+.opt.dim{opacity:.55;cursor:default}
+.fb{font-size:14px;border-radius:10px;padding:10px 14px;margin:6px 0;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--right-bg);color:var(--right)}
+.fb.no{background:var(--wrong-bg);color:var(--wrong)}
+.btn{display:inline-block;background:var(--steel);color:#fff;border:none;border-radius:12px;padding:10px 22px;font-size:15px;cursor:pointer;margin:6px 6px 6px 0;transition:transform .1s}
+.btn:hover{transform:translateY(-2px);background:var(--steel-dark)}
+.btn.sun{background:var(--sun);color:#4a3500;font-weight:bold}
+.btn.sun:hover{background:#e0a42c}
+.stat{background:#eef4f6;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14px}
+.pass{display:none;background:var(--right-bg);color:var(--right);border-radius:10px;padding:10px 16px;font-weight:bold;margin-top:10px}
+.pass.show{display:block}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:#fdfcf9}
+.q .qt{font-weight:bold;margin-bottom:8px}
+.q .qt .ty{display:inline-block;background:var(--steel);color:#fff;font-size:12px;border-radius:8px;padding:1px 8px;margin-right:8px;font-weight:normal}
+.q .qo{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin:7px 0;cursor:pointer;font-size:15px}
+.q .qo:hover{border-color:var(--steel)}
+.q .qo.picked{background:#e8f0f4;border-color:var(--steel)}
+.q .qo.right{background:var(--right-bg);border-color:var(--right);color:var(--right);font-weight:bold}
+.q .qo.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}
+.q .ex{font-size:13px;color:var(--muted);display:none;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.q .ex.show{display:block}
+.match-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.match-row .term{background:var(--sun-soft);border-radius:10px;padding:6px 12px;font-weight:bold;min-width:120px}
+.match-row select{flex:1;min-width:220px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+.match-row select.right{border-color:var(--right);background:var(--right-bg)}
+.match-row select.wrong{border-color:var(--wrong);background:var(--wrong-bg)}
+#scorecard{display:none;text-align:center;border-radius:16px;padding:22px;margin-top:16px;background:linear-gradient(135deg,var(--steel-dark),var(--steel));color:#fff}
+#scorecard.show{display:block}
+#scorecard .big{font-size:40px;font-weight:bold;color:var(--sun)}
+#scorecard .medal{font-size:22px;margin-top:6px}
+.quiz-note{font-size:13px;color:var(--muted);margin-top:6px}
+.tips li{margin:10px 0;padding-left:6px}
+.hw{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fdfcf9}
+.video{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fdfcf9}
+.video a{color:var(--steel);font-weight:bold;text-decoration:none}
+.video a:hover{text-decoration:underline}
+.video .tag{margin-left:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fdfcf9}
+summary{cursor:pointer;font-weight:bold;color:var(--steel-dark);font-size:16px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar-row .lbl{width:150px}
+.bar{flex:1;height:22px;background:#e8ecef;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--steel);border-radius:6px}
+.bar i.gold{background:var(--sun)}
+@media(max-width:640px){
+  header.hero h1{font-size:24px}
+  section{padding:20px 16px}
+  .bar-row .lbl{width:110px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <a href="#concept">核心概念</a>
+  <a href="#cases">案例库</a>
+  <a href="#game1">默认设置实验室</a>
+  <a href="#compare">概念辨析</a>
+  <a href="#game2">拆招擂台</a>
+  <a href="#quiz">综合闯关</a>
+  <a href="#tips">要点总结</a>
+  <a href="#homework">课后作业</a>
+  <a href="#teacher">教师教案</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <h1>默认效应与助推</h1>
+  <div class="sub">Default Effect &amp; Nudge · 谁替你做主？</div>
+  <div>行为经济学 · 互动课件 · 40 分钟</div>
+  <svg class="hero-svg" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="默认选项与助推插画">
+    <!-- 岔路口 -->
+    <path d="M120,130 L120,60 M120,60 L60,20 M120,60 L180,20" stroke="#8fa6b5" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M120,60 L60,20" stroke="#f2b63d" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="120" cy="138" r="10" fill="#f2b63d"/>
+    <!-- 默认勾选框 -->
+    <g transform="translate(300,30)">
+      <rect x="0" y="0" width="26" height="26" rx="6" fill="#f2b63d"/>
+      <path d="M6,13 L12,19 L21,7" stroke="#2a3f4c" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="38" y="20" font-size="16" fill="#fff">默认已替你选好 ✓</text>
+    </g>
+    <g transform="translate(300,75)">
+      <rect x="0" y="0" width="26" height="26" rx="6" fill="none" stroke="#8fa6b5" stroke-width="3"/>
+      <text x="38" y="20" font-size="16" fill="#8fa6b5">自己主动勾选（很少人做）</text>
+    </g>
+    <!-- 手指轻推 -->
+    <text x="560" y="90" font-size="44" text-anchor="middle">👆</text>
+  </svg>
+  <div class="meta">单文件 · 离线可用 · 点击互动</div>
+</header>
+
+<!-- 时间轴 -->
+<section id="timeline">
+  <h2>⏱️ 本课时间轴（40 分钟）</h2>
+  <table class="plan">
+    <tr><th style="width:110px">时间</th><th>环节</th></tr>
+    <tr><td>0–5 分钟</td><td>📊 震撼导入：器官捐献率 4% vs 99% + 课堂投票</td></tr>
+    <tr><td>5–11 分钟</td><td>📖 核心概念：默认效应、现状偏见、助推、选择架构</td></tr>
+    <tr><td>11–18 分钟</td><td>📚 案例库：8 个真实案例（政策 / 商业 / 生活）</td></tr>
+    <tr><td>18–24 分钟</td><td>🧪 游戏一：默认设置实验室（你来做选择架构师）</td></tr>
+    <tr><td>24–29 分钟</td><td>⚖️ 概念辨析 + 消费者权益视角（套路默认怎么罚）</td></tr>
+    <tr><td>29–34 分钟</td><td>🥊 游戏二：拆招擂台（善意助推 or 商家套路）</td></tr>
+    <tr><td>34–38 分钟</td><td>🏆 综合闯关：单选 + 多选 + 配对</td></tr>
+    <tr><td>38–40 分钟</td><td>💡 总结口诀 + 布置作业</td></tr>
+  </table>
+</section>
+
+<!-- 学习目标 -->
+<section id="goals">
+  <h2>🎯 学习目标</h2>
+  <ol>
+    <li>说出<b>默认效应</b>的定义和三大心理机制，能用"4% vs 99%"解释默认的威力。</li>
+    <li>区分<b>助推（Nudge）</b>与<b>污泥（Sludge）</b>，判断一个默认设计是善意还是套路。</li>
+    <li>掌握消费者拆招三步，能识别并处理自己手机里的"套路默认"。</li>
+    <li>理解选择架构师的责任：<span class="hl">凡是默认，皆在影响</span>。</li>
+  </ol>
+</section>
+
+<!-- 核心概念 -->
+<section id="concept">
+  <h2>📖 核心概念</h2>
+
+  <div class="kv">
+    <p class="def"><b>导入故事：</b>丹麦和奥地利，同为欧洲发达国家，文化相近、医疗水平相当。但器官捐献登记率：丹麦 <span class="hl">4%</span>，奥地利 <span class="hl">99%</span>。差距 25 倍。是丹麦人更冷漠吗？——都不是。两国的区别只有一行字：表格上那一项，<b>默认是"愿意"还是"不愿意"</b>。</p>
+  </div>
+
+  <h3>一、默认效应（Default Effect）</h3>
+  <div class="kv">
+    <p class="def"><b>定义：</b>人们倾向于<b>接受预先设置好的选项</b>，而不是主动做出改变。无论默认是什么，大多数人就停在那里。</p>
+    <p>研究者 Johnson &amp; Goldstein（2003）统计多国数据：采用"选入制"（opt-in，默认不捐）的国家，登记率 4%–27%；采用"推定制"（opt-out，默认捐、可退出）的国家，登记率 86%–100%。<b>同一个问题，只是换了默认，结果天差地别。</b></p>
+  </div>
+
+  <h3>二、为什么默认如此强大？三大心理机制</h3>
+  <ul>
+    <li>🦥 <b>省力与惯性：</b>改默认要动脑、动手、填表、点设置——"算了就这样吧"。留在默认是成本最低的选择。</li>
+    <li>💡 <b>隐含推荐：</b>人们潜意识里认为"默认的就是官方建议的、多数人的选择、不会错的"。</li>
+    <li>😨 <b>损失厌恶：</b>改变默认意味着"放弃现状拥有的东西"，而损失的痛苦大于收益的快乐（复习：损失厌恶）。</li>
+  </ul>
+
+  <h3>三、现状偏见（Status Quo Bias）</h3>
+  <div class="kv">
+    <p class="def"><b>定义：</b>Samuelson &amp; Zeckhauser（1988）提出——人们<b>偏爱维持现状</b>，即使改变明显有利，也倾向于"什么都不做"。默认效应是现状偏见最典型的表现。</p>
+  </div>
+
+  <h3>四、助推（Nudge）与选择架构</h3>
+  <div class="kv">
+    <p class="def"><b>助推：</b>Thaler &amp; Sunstein（2008《助推》）提出——<b>不禁止任何选项、不大幅改变经济激励</b>，仅仅通过改变选项的呈现方式（选择架构），温柔地把人推向更好的决定。他们称之为"自由主义的家长主义"：给你方向，但门一直开着。</p>
+    <p class="def"><b>选择架构师：</b>凡是设计选项呈现方式的人——设计表格的政府、设计 App 的产品经理、写菜单的老板——都是选择架构师。<b>不存在"中立的呈现方式"，你怎么摆，都在影响别人。</b></p>
+  </div>
+
+  <h3>五、污泥（Sludge）：助推的黑暗面</h3>
+  <div class="kv">
+    <p class="def"><b>污泥：</b>Sunstein 提出的概念——坏的摩擦设计：<b>进来容易出去难</b>。一键开通会员、取消要过五关；默认勾选保险、取消按钮藏起来。它用的同样是默认效应，方向却对着你的钱包。</p>
+  </div>
+
+  <div class="mnemonic">💡 一句话记住：<b>默认即答案，惯性定乾坤；好助推留退路，坏默认设围墙。</b></div>
+</section>
+
+<!-- 案例库 -->
+<section id="cases">
+  <h2>📚 案例库（8 个）</h2>
+
+  <div class="case"><span class="num">1</span><b class="t">器官捐献：4% vs 99%</b>
+    <p>Johnson &amp; Goldstein（2003）：选入制国家（丹麦 4%、德国 12%）vs 推定制国家（奥地利 99%、比利时 98%、法国 99.9%）。没有人改主意，只是默认改了。<b>政策制定者的一行字，决定了生死级别的行为。</b></p>
+    <span class="tag">公共政策</span>
+  </div>
+
+  <div class="case"><span class="num">2</span><b class="t">401(k) 自动加入：49% → 86%</b>
+    <p>Madrian &amp; Shea（2001）研究美国企业养老金计划：改成"新员工默认自动加入、可自由退出"后，参与率从 49% 飙升到 86%。<b>没人被逼着存钱，只是"不存钱"从默认变成了需要主动做的选择。</b></p>
+    <span class="tag">金融 / 养老</span>
+  </div>
+
+  <div class="case"><span class="num">3</span><b class="t">绿色电力默认：7% → 94%</b>
+    <p>德国电力公司实验（Pichert &amp; Katsikopoulos, 2008）：把"绿色电力（略贵）"设为默认后，购买率从 7% 升到 94%。环保意愿没变，<b>变的只是哪个选项前面打着勾</b>。</p>
+    <span class="tag">环保 / 能源</span>
+  </div>
+
+  <div class="case"><span class="num">4</span><b class="t">App 的默认勾选与隐私授权</b>
+    <p>注册 App 时"我已阅读并同意""接收个性化推荐"默认打勾；通讯录、定位权限默认申请全开。几亿人的隐私设置，<b>实际上是产品经理替大家"决定"的</b>。</p>
+    <span class="tag">生活 / 隐私</span>
+  </div>
+
+  <div class="case"><span class="num">5</span><b class="t">自动续费：开通一键，取消长征</b>
+    <p>"连续包月首月 ¥6"一键开通，取消却要：我的 → 设置 → 支付设置 → 自动续费 → 找到该服务 → 确认取消 → 再次确认……开通是助推，取消是污泥。<b>你不是在续费，你是忘了自己还在付费。</b></p>
+    <span class="tag">消费者权益</span>
+  </div>
+
+  <div class="case"><span class="num">6</span><b class="t">打印机默认双面：一张纸的革命</b>
+    <p>多所大学和企业把打印机默认从"单面"改为"双面"，纸张消耗直接下降 15% 以上。没有禁令、没有罚款、没有人被教育，<b>只是默认换了个方向</b>。</p>
+    <span class="tag">校园 / 环保</span>
+  </div>
+
+  <div class="case"><span class="num">7</span><b class="t">外卖"默认无需餐具"</b>
+    <p>各大外卖平台把餐具选项默认设为"无需餐具"后，一次性餐具使用量大幅下降。环保目标靠的不是呼吁，而是<b>让"环保"成为不用动手的那个选项</b>。</p>
+    <span class="tag">生活 / 环保</span>
+  </div>
+
+  <div class="case"><span class="num">8</span><b class="t">购票页的"默认勾选保险"</b>
+    <p>买火车票/机票时，¥30 意外险默认打勾、字体最小、颜色最淡，不少人在付款后才发现"被保险"。这正是《电子商务法》第十九条点名禁止的行为：<b>搭售必须显著提示，不得作为默认同意的选项</b>。</p>
+    <span class="tag">消费者权益 / 违规</span>
+  </div>
+</section>
+
+<!-- 游戏一 -->
+<section id="game1">
+  <h2>🧪 游戏一：默认设置实验室</h2>
+  <p>现在你是<b>选择架构师</b>。每道题给出一个政策/产品目标，你来决定把默认设成什么。选完点"模拟 1000 人"，看看你的默认会带来什么结果。</p>
+  <div class="game" id="g1box"></div>
+  <div class="pass" id="g1pass">✔ 实验室通关！你已亲眼看到：同一群人，只换默认，行为天壤之别。</div>
+</section>
+
+<!-- 概念辨析 -->
+<section id="compare">
+  <h2>⚖️ 概念辨析</h2>
+  <table class="cmp">
+    <tr><th>概念</th><th>一句话</th><th>方向</th><th>例子</th></tr>
+    <tr><td><b>默认效应</b></td><td>人们停在预设选项上</td><td>中性现象</td><td>99% 的人不改动出厂设置</td></tr>
+    <tr><td><b>现状偏见</b></td><td>懒得改变、害怕失去现状</td><td>中性现象</td><td>工资卡活期躺十年</td></tr>
+    <tr><td><b>助推 Nudge</b></td><td>留退路的温柔引导</td><td>善意（指向本人利益/公益）</td><td>默认双面打印、默认无需餐具</td></tr>
+    <tr><td><b>污泥 Sludge</b></td><td>进来容易出去难的坏摩擦</td><td>恶意（指向商家利益）</td><td>自动续费取消长征、默认勾选保险</td></tr>
+  </table>
+
+  <h3>🛡️ 消费者权益视角：套路默认，法律管不管？</h3>
+  <ul>
+    <li>📜 <b>《电子商务法》第十九条：</b>搭售商品或服务，应当以<b>显著方式</b>提请消费者注意，<b>不得将搭售作为默认同意的选项</b>。</li>
+    <li>📜 <b>《网络交易监督管理办法》：</b>自动展期、自动续费服务，应当在到期前<b>以显著方式提醒</b>消费者，由消费者自主选择。</li>
+    <li>⚖️ <b>一句话：</b>默认勾选保险、悄悄自动续费，不是"商业技巧"，是<b>违规</b>。下次遇到，你知道该点什么（投诉入口比取消入口好找）。</li>
+  </ul>
+
+  <h3>🔧 消费者拆招三步</h3>
+  <ol>
+    <li><b>看见默认：</b>下单前、注册时、开通时，先扫一眼"有什么是已经替我勾好的"。</li>
+    <li><b>问自己：</b>这个默认符合我的利益，还是对方的利益？是我会主动选的吗？</li>
+    <li><b>动手改：</b>取消勾选、关闭自动续费、调整隐私设置——每月查一次扣费列表。</li>
+  </ol>
+</section>
+
+<!-- 游戏二 -->
+<section id="game2">
+  <h2>🥊 游戏二：拆招擂台 —— 善意助推 or 商家套路？</h2>
+  <p>8 个真实场景，判断它属于哪一类。答对 +1 分，看看你的"防套路指数"。</p>
+  <div class="game" id="g2box"></div>
+  <div class="stat" id="g2stat"></div>
+  <div class="pass" id="g2pass">✔ 擂台通关！助推与污泥的分水岭：<b>为谁的利益设计 + 退出是否容易 + 是否显著告知</b>。</div>
+</section>
+
+<!-- 综合闯关 -->
+<section id="quiz">
+  <h2>🏆 综合闯关（25 分）</h2>
+  <p class="quiz-note">单选 6 题 × 2 分 ＋ 多选 4 题 × 2 分（漏选得 1 分，错选不得分）＋ 配对 5 空 × 1 分。做完点"提交并判分"。</p>
+
+  <h3>一、单选题（每题 2 分）</h3>
+  <div id="singles"></div>
+
+  <h3>二、多选题（每题 2 分，漏选得 1 分）</h3>
+  <div id="multis"></div>
+
+  <h3>三、配对题（每空 1 分，含前几讲复习）</h3>
+  <div id="matches"></div>
+
+  <button class="btn sun" onclick="gradeQuiz()">提交并判分</button>
+  <button class="btn" onclick="resetQuiz()">重做</button>
+  <div id="scorecard"></div>
+</section>
+
+<!-- 要点总结 -->
+<section id="tips">
+  <h2>💡 要点总结</h2>
+  <ul class="tips">
+    <li><b>1.</b> 默认效应：人们停在预设选项上——丹麦 4% vs 奥地利 99%，只差一行默认。</li>
+    <li><b>2.</b> 三大机制：<b>省力惯性、隐含推荐、损失厌恶</b>，共同把人"按"在默认上。</li>
+    <li><b>3.</b> 助推 ≠ 命令：不禁止、不改激励，只改呈现方式，<b>门一直开着</b>。</li>
+    <li><b>4.</b> 助推与污泥用同一种武器，区别在：<b>为谁的利益、退出难不难、告不告诉你</b>。</li>
+    <li><b>5.</b> 消费者拆招三步：<b>看见默认 → 问真需求 → 动手改设置</b>；法律站在你这边（默认勾选搭售违法）。</li>
+  </ul>
+  <div class="mnemonic">💡 总口诀：<b>默认即推荐，惯性最难防；下单看勾选，续费勤查账；好助推留退路，坏默认设围墙。</b></div>
+</section>
+
+<!-- 作业 -->
+<section id="homework">
+  <h2>📝 课后作业</h2>
+  <div class="hw">
+    <b>作业一（必做）：</b>检查你手机里的 <b>3 个默认设置</b>（建议：自动续费列表 / 个性化广告开关 / 小额免密支付）。每个写 100 字：这个默认是对我有利还是对平台有利？如果是"污泥"，动手改掉它，并记录你用了几步才找到取消入口。
+  </div>
+  <div class="hw">
+    <b>作业二（选做）：</b>当一名校园选择架构师：为食堂 / 图书馆 / 宿舍设计<b>一个善意助推</b>，写清楚：① 默认设成什么 ② 预计行为改变及原理（用了哪条心理机制）③ 如何保证退出自由、不变成"污泥"。
+  </div>
+</section>
+
+<!-- 教师教案 -->
+<section id="teacher">
+  <h2>👩‍🏫 教师教案（课前展开）</h2>
+  <details>
+    <summary>点击展开：40 分钟教学流程、误区预判与追问话术</summary>
+    <table class="plan">
+      <tr><th style="width:110px">环节</th><th>内容</th><th style="width:200px">要点 / 话术</th></tr>
+      <tr><td>导入（5′）</td><td>先投票"你是否愿意身后捐献器官"，再展示丹麦 4% vs 奥地利 99% 对比图，提问差距原因</td><td>预设答案"文化/宗教/观念"，再揭示"只是表格默认不同"；冲击力是本课地基</td></tr>
+      <tr><td>概念（6′）</td><td>默认效应 → 三大机制 → 现状偏见 → 助推/选择架构 → 污泥</td><td>三大机制用学生亲历举例：App 权限、出厂设置；强调"选择架构师无处不在"</td></tr>
+      <tr><td>案例（7′）</td><td>8 案例快讲，正面反面交替</td><td>每个案例只抓"默认设成什么→结果如何"；案例 8 自然过渡到法律</td></tr>
+      <tr><td>游戏一（6′）</td><td>默认设置实验室，学生先独立做，再请 2 人说思路</td><td>追问："你的默认改变了谁的行为？他们仍然自由吗？"</td></tr>
+      <tr><td>辨析+消保（5′）</td><td>四概念对比表 + 电商法第19条 + 自动续费提醒新规 + 拆招三步</td><td>误区预判：学生易把"助推"理解成"操控"；用"门开着 vs 墙砌着"区分</td></tr>
+      <tr><td>游戏二（5′）</td><td>拆招擂台 8 场景，全班可举手同步判断</td><td>争议题（如默认无需餐具）可现场辩论 1 分钟</td></tr>
+      <tr><td>闯关（4′）</td><td>综合闯关，同桌互查分数</td><td>配对题含前几讲复习（幸存者偏差/双曲贴现/诱饵/赌徒谬误），借机串讲</td></tr>
+      <tr><td>总结（2′）</td><td>口诀齐读 + 布置作业（必做作业一）</td><td>收尾金句："凡是默认，皆在影响；设计默认的人，请摸摸良心。"</td></tr>
+    </table>
+    <h3>常见误区预判</h3>
+    <ul>
+      <li>❌"奥地利人更有爱心" → 纠正：同一人群换默认结果就翻转，行为差的是设计不是人心。</li>
+      <li>❌"助推 = 操纵" → 纠正：操纵隐瞒且难退；助推透明、留退路、指向本人利益。</li>
+      <li>❌"我自己不会中默认的招" → 请学生现场打开手机自动续费列表，通常全场安静三秒。</li>
+    </ul>
+  </details>
+</section>
+
+<footer>默认效应与助推 · 行为经济学互动课件 | 单文件离线可用 | 系列第 6 讲</footer>
+</div>
+
+<script>
+/* ============ 顶部进度条 ============ */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=p+'%';
+});
+
+/* ============ 游戏一：默认设置实验室 ============ */
+(function(){
+  var scenarios=[
+    {goal:'你是企业 HR，目标：让员工多为养老存钱。默认设成？',
+     opts:['默认【自动加入】养老金计划（可随时退出）','默认【不加入】，想存的人自己申请'],
+     ans:0,
+     sim:[['自动加入为默认','参与率 86%'],['不加入为默认','参与率 49%']],
+     why:'Madrian & Shea（2001）真实数据：只换默认，参与率 49%→86%。员工自由从未被剥夺，但"不存钱"从自动变成了要动手的事。'},
+    {goal:'你是市政官员，目标：提高器官捐献登记率。默认设成？',
+     opts:['默认【同意捐献】（推定制，退出自由）','默认【不同意】，愿意的人主动登记'],
+     ans:0,
+     sim:[['推定制（默认同意）','登记率约 99%'],['选入制（默认不同意）','登记率约 12%']],
+     why:'奥地利 vs 德国的差距。没人改变观念，只是"那一勾"换了位置。'},
+    {goal:'你是外卖平台产品经理，目标：减少一次性餐具浪费。默认设成？',
+     opts:['默认【无需餐具】，需要的人手动改','默认【需要餐具】，不需要的人手动改'],
+     ans:0,
+     sim:[['默认无需餐具','无餐具订单 ~75%'],['默认需要餐具','无餐具订单 ~15%']],
+     why:'环保不需要说教，只需要让环保成为"不用动手"的选项。'},
+    {goal:'你是学校信息办主任，目标：全学年省纸。默认设成？',
+     opts:['打印默认【双面】','打印默认【单面】'],
+     ans:0,
+     sim:[['默认双面','纸张消耗下降 15%+'],['默认单面','几乎无人主动改双面']],
+     why:'没有禁令没有罚款，纸张照样省下来——惯性替你把政策执行了。'}
+  ];
+  var box=document.getElementById('g1box');
+  var done=false;
+  scenarios.forEach(function(s,i){
+    var d=document.createElement('div');
+    d.style.borderTop=i?'1px dashed var(--line)':'none';
+    d.style.paddingTop=i?'14px':'0';
+    d.style.marginTop=i?'14px':'0';
+    var html='<h4>实验 '+(i+1)+' / '+scenarios.length+'：'+s.goal+'</h4>';
+    s.opts.forEach(function(o,j){
+      html+='<button class="opt" data-i="'+i+'" data-j="'+j+'">'+o+'</button>';
+    });
+    html+='<div class="fb" id="g1fb'+i+'"></div>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(!b||done)return;
+    var i=+b.dataset.i,j=+b.dataset.j,s=scenarios[i];
+    var sib=b.parentNode.querySelectorAll('.opt');
+    sib.forEach(function(x){x.classList.add('dim')});
+    b.classList.remove('dim');
+    var fb=document.getElementById('g1fb'+i);
+    var simHtml='<div class="stat">模拟 1000 人结果：<br>';
+    s.sim.forEach(function(r,k){
+      var pct=parseInt(r[1].replace(/[^0-9]/g,''),10)||50;
+      simHtml+='<div class="bar-row"><span class="lbl">'+r[0]+'</span><span class="bar"><i style="width:'+pct+'%'+(j===k?';background:var(--sun)':'')+'"></i></span><b>'+r[1]+'</b></div>';
+    });
+    simHtml+='</div>';
+    if(j===s.ans){
+      b.classList.add('right');
+      fb.className='fb ok show';
+      fb.innerHTML='✅ 架构正确！'+simHtml+s.why;
+      s.done=true;
+    }else{
+      b.classList.add('wrong');
+      fb.className='fb no show';
+      fb.innerHTML='❌ 这个默认会拖累目标。'+simHtml+'再想想：'+s.why;
+      setTimeout(function(){
+        b.classList.remove('wrong','dim');
+        fb.className='fb';
+      },2600);
+      return;
+    }
+    if(scenarios.every(function(x){return x.done})){
+      done=true;
+      document.getElementById('g1pass').classList.add('show');
+    }
+  });
+})();
+
+/* ============ 游戏二：拆招擂台 ============ */
+(function(){
+  var scenes=[
+    {t:'外卖下单页，餐具栏默认"无需餐具"，需要可改',a:'nudge',why:'善意助推：指向环保公益，改起来一步。'},
+    {t:'视频会员"连续包月"开通一键，取消要穿过 5 层菜单',a:'sludge',why:'污泥：进来容易出去难，方向对着你的钱包。'},
+    {t:'公司默认把新员工纳入养老金计划，随时可退出',a:'nudge',why:'善意助推：指向员工长期利益，退出自由。'},
+    {t:'购票页默认勾选 ¥30 意外险，字体小、颜色淡',a:'sludge',why:'污泥且违规：《电商法》第19条禁止默认勾选搭售。'},
+    {t:'学校打印机出厂默认双面打印',a:'nudge',why:'善意助推：省纸公益，想打单面随时可改。'},
+    {t:'App 注册时"同意个性化广告"默认打勾，关闭要翻 3 级设置',a:'sludge',why:'污泥：默认替你交出隐私，退出故意设障。'},
+    {t:'某国器官捐献"推定制"：默认捐献，退出登记简单免费',a:'nudge',why:'善意助推：指向公共健康，退出自由且容易。'},
+    {t:'"免费试用 7 天"到期自动转付费，提前扣款且不明显提醒',a:'sludge',why:'污泥且违规：自动续费前应以显著方式提醒消费者。'}
+  ];
+  var box=document.getElementById('g2box');
+  var score=0,solved=0;
+  scenes.forEach(function(s,i){
+    var d=document.createElement('div');
+    d.style.cssText='border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff';
+    d.innerHTML='<p style="font-weight:bold">场景 '+(i+1)+' / '+scenes.length+'：'+s.t+'</p>'
+      +'<button class="btn" data-i="'+i+'" data-a="nudge">🌿 善意助推</button>'
+      +'<button class="btn" data-i="'+i+'" data-a="sludge" style="background:#8a4b3a">🕳️ 商家套路</button>'
+      +'<div class="fb" id="g2fb'+i+'"></div>';
+    box.appendChild(d);
+  });
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('.btn');
+    if(!b)return;
+    var i=+b.dataset.i,s=scenes[i];
+    if(s.done)return;
+    var fb=document.getElementById('g2fb'+i);
+    if(b.dataset.a===s.a){
+      s.done=true;score++;solved++;
+      fb.className='fb ok show';
+      fb.innerHTML='✅ 正确！'+s.why;
+      b.parentNode.querySelectorAll('.btn').forEach(function(x){x.disabled=true;x.style.opacity=.5});
+    }else{
+      solved++;
+      fb.className='fb no show';
+      fb.innerHTML='❌ 判断失误。'+s.why;
+      s.done=true;
+      b.parentNode.querySelectorAll('.btn').forEach(function(x){x.disabled=true;x.style.opacity=.5});
+    }
+    document.getElementById('g2stat').innerHTML='当前得分：<b>'+score+'</b> / '+scenes.length+'（已判 '+solved+' 题）';
+    if(solved===scenes.length){
+      document.getElementById('g2pass').classList.add('show');
+    }
+  });
+})();
+
+/* ============ 闯关题库 ============ */
+var SINGLES=[
+ {q:'丹麦器官捐献登记率约 4%，奥地利约 99%。造成差距的最主要原因是？',
+  o:['丹麦人更缺乏爱心','两国表格的默认选项设计不同','丹麦医疗水平低','奥地利有强制捐献法律'],a:1,
+  ex:'两国文化医疗相近，唯一关键区别是"选入制 vs 推定制"——默认不同。'},
+ {q:'助推（Nudge）最核心的特征是？',
+  o:['禁止人们选择坏选项','用高额罚款改变行为','保留全部选项和退出自由，只改变呈现方式','替人做决定且不告知'],a:2,
+  ex:'助推不禁止、不改激励，只改选择架构；"门一直开着"。'},
+ {q:'401(k) 养老金改为自动加入后，参与率从 49% 升至 86%。这主要说明？',
+  o:['员工突然变节俭了','默认效应足以大幅改变重大财务行为','奖金大幅提高了','人们都喜欢被安排'],a:1,
+  ex:'连养老这种大事都被默认左右，可见惯性之强。'},
+ {q:'下列哪一项属于典型的"污泥"（Sludge）设计？',
+  o:['默认双面打印','退订流程故意做得极其复杂','默认无需一次性餐具','器官捐献推定制'],a:1,
+  ex:'进来容易出去难、用摩擦阻止你维护自身利益，就是污泥。'},
+ {q:'默认效应的三大心理机制"不包括"以下哪项？',
+  o:['省力与惯性','隐含推荐（默认=官方建议）','损失厌恶','从众压力（别人都这样）'],a:3,
+  ex:'三大机制是省力、隐含推荐、损失厌恶；从众是社会证明，是另一讲的内容。'},
+ {q:'根据《电子商务法》第十九条，平台搭售商品或服务时？',
+  o:['可以默认勾选，只要字够小','必须显著提示，且不得作为默认同意的选项','无需任何提示','只要价格不贵就可以'],a:1,
+  ex:'默认勾选搭售属违规行为，消费者可投诉。'}
+];
+var MULTIS=[
+ {q:'默认效应之所以强大，是因为哪些心理机制？',
+  o:['省力与惯性——改默认要成本','隐含推荐——默认看起来像官方建议','损失厌恶——改变意味着失去现状','多巴胺成瘾'],a:[0,1,2],
+  ex:'三大机制共同作用；多巴胺是短视频成瘾那条线（变比率强化），与本题无关。'},
+ {q:'下列哪些属于"善意助推"？',
+  o:['打印默认双面','外卖默认无需餐具','养老金默认自动加入且可退出','会员自动续费且取消入口深藏'],a:[0,1,2],
+  ex:'D 是污泥：方向对商家、退出困难。前三项指向本人/公共利益且退路畅通。'},
+ {q:'判断一个默认设计是"良心"还是"套路"，可以看哪几点？',
+  o:['退出/取消是否容易','是否以显著方式告知','设计指向谁的利益','默认项的颜色好不好看'],a:[0,1,2],
+  ex:'三问：退路通不通、告没告诉我、为谁好。颜色无关紧要。'},
+ {q:'作为消费者，应对"套路默认"的正确做法有？',
+  o:['下单/注册前检查已勾选的选项','定期查看自动续费和扣费列表','留意扣费短信与到期提醒','发现违规默认勾选可向平台或监管投诉'],a:[0,1,2,3],
+  ex:'四招全对：拆招三步 + 法律武器。'}
+];
+var MATCHES={
+ terms:['默认效应','现状偏见','助推 Nudge','污泥 Sludge','双曲贴现（复习）'],
+ opts:['A. 偏爱维持现状，即使改变有利也不愿动','B. 进来容易出去难的坏摩擦设计','C. 人们停在预先设置好的选项上','D. 不禁止选项、不改激励，只改呈现方式的温柔引导','E. "现在的爽"压倒"未来的好"，偏好随时间反转'],
+ ans:['C','A','D','B','E']
+};
+
+function renderQuiz(){
+  var s=document.getElementById('singles');
+  SINGLES.forEach(function(it,i){
+    var d=document.createElement('div');d.className='q';
+    var h='<p class="qt"><span class="ty">单选 '+(i+1)+'</span>'+it.q+'</p>';
+    it.o.forEach(function(o,j){
+      h+='<button class="qo" data-t="s" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>';
+    });
+    h+='<div class="ex">解析：'+it.ex+'</div>';
+    d.innerHTML=h;s.appendChild(d);
+  });
+  var m=document.getElementById('multis');
+  MULTIS.forEach(function(it,i){
+    var d=document.createElement('div');d.className='q';
+    var h='<p class="qt"><span class="ty">多选 '+(i+1)+'</span>'+it.q+'</p>';
+    it.o.forEach(function(o,j){
+      h+='<button class="qo" data-t="m" data-i="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>';
+    });
+    h+='<div class="ex">解析：'+it.ex+'</div>';
+    d.innerHTML=h;m.appendChild(d);
+  });
+  var mt=document.getElementById('matches');
+  var box=document.createElement('div');box.className='q';
+  var h='<p class="qt"><span class="ty">配对</span>把左列术语和右列定义配对</p>';
+  MATCHES.terms.forEach(function(t,i){
+    h+='<div class="match-row"><span class="term">'+t+'</span><select data-i="'+i+'"><option value="">—— 请选择定义 ——</option>';
+    MATCHES.opts.forEach(function(o){
+      h+='<option value="'+o.charAt(0)+'">'+o+'</option>';
+    });
+    h+='</select></div>';
+  });
+  box.innerHTML=h;mt.appendChild(box);
+
+  document.getElementById('quiz').addEventListener('click',function(e){
+    var b=e.target.closest('.qo');
+    if(!b)return;
+    if(b.dataset.t==='s'){
+      b.parentNode.querySelectorAll('.qo').forEach(function(x){x.classList.remove('picked')});
+      b.classList.add('picked');
+    }else{
+      b.classList.toggle('picked');
+    }
+  });
+}
+renderQuiz();
+
+function gradeQuiz(){
+  var score=0;
+  document.querySelectorAll('#singles .q').forEach(function(q,i){
+    var it=SINGLES[i];
+    var btns=q.querySelectorAll('.qo');
+    btns.forEach(function(b,j){
+      b.classList.remove('right','wrong');
+      if(j===it.a)b.classList.add('right');
+    });
+    var picked=q.querySelector('.qo.picked');
+    if(picked){
+      if(+picked.dataset.j===it.a){score+=2}
+      else{picked.classList.add('wrong')}
+    }
+    q.querySelector('.ex').classList.add('show');
+  });
+  document.querySelectorAll('#multis .q').forEach(function(q,i){
+    var it=MULTIS[i];
+    var picks=[];
+    q.querySelectorAll('.qo').forEach(function(b,j){
+      b.classList.remove('right','wrong');
+      var ok=it.a.indexOf(j)>=0;
+      var sel=b.classList.contains('picked');
+      if(ok)b.classList.add('right');
+      if(sel){picks.push(j);if(!ok)b.classList.add('wrong')}
+    });
+    var hit=picks.filter(function(j){return it.a.indexOf(j)>=0}).length;
+    var bad=picks.length-hit;
+    if(bad===0&&hit===it.a.length)score+=2;
+    else if(bad===0&&hit>0)score+=1;
+    q.querySelector('.ex').classList.add('show');
+  });
+  document.querySelectorAll('#matches select').forEach(function(sel,i){
+    sel.classList.remove('right','wrong');
+    if(sel.value==='')return;
+    if(sel.value===MATCHES.ans[i]){sel.classList.add('right');score+=1}
+    else{sel.classList.add('wrong')}
+  });
+  var card=document.getElementById('scorecard');
+  var medal,txt;
+  if(score>=22){medal='🥇 金牌选择架构师';txt='默认再也套路不了你，你甚至能设计它。'}
+  else if(score>=15){medal='🥈 清醒的消费者';txt='大部分套路已被你看穿，继续巩固。'}
+  else{medal='🥉 被默认牵着走的人';txt='建议重玩拆招擂台，并检查手机自动续费。'}
+  card.innerHTML='<div>本次得分</div><div class="big">'+score+' / 25</div><div class="medal">'+medal+'</div><p style="margin-top:8px">'+txt+'</p>';
+  card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){
+  document.querySelectorAll('.qo').forEach(function(b){b.classList.remove('picked','right','wrong')});
+  document.querySelectorAll('#quiz .ex').forEach(function(x){x.classList.remove('show')});
+  document.querySelectorAll('#matches select').forEach(function(s){s.value='';s.classList.remove('right','wrong')});
+  document.getElementById('scorecard').classList.remove('show');
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
